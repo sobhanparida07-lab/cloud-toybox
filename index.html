@@ -600,6 +600,8 @@ ceph df   # how full is the backpack?</code></pre>
         <div class="tablist" focusgroup="tablist nomemory" role="tablist" aria-label="Senior engineer mastery tracks">
           <button type="button" role="tab" id="pro-tab-os" aria-selected="true" focusgroupstart data-pro-panel="pro-panel-os">OpenStack Internals</button>
           <button type="button" role="tab" id="pro-tab-oc" aria-selected="false" data-pro-panel="pro-panel-oc">OpenShift Day-2 Ops</button>
+          <button type="button" role="tab" id="pro-tab-telco" aria-selected="false" data-pro-panel="pro-panel-telco">Telco Cloud (4G/5G)</button>
+          <button type="button" role="tab" id="pro-tab-cli" aria-selected="false" data-pro-panel="pro-panel-cli">CLI Grammar Trick</button>
           <button type="button" role="tab" id="pro-tab-ansible" aria-selected="false" data-pro-panel="pro-panel-ansible">Production Ansible</button>
           <button type="button" role="tab" id="pro-tab-interview" aria-selected="false" data-pro-panel="pro-panel-interview">Interview Q&amp;A Bank</button>
         </div>
@@ -645,6 +647,87 @@ ceph df   # how full is the backpack?</code></pre>
               <strong>Triage kit:</strong> <code>oc describe pod</code>, <code>oc adm must-gather</code>, <code>oc debug node/&lt;node&gt;</code>, and <code>oc adm policy who-can</code> for RBAC/SCC denials.</p>
             </article>
           </div>
+        </div>
+
+        <!-- Telco Cloud (4G/5G) -->
+        <div role="tabpanel" id="pro-panel-telco" aria-labelledby="pro-tab-telco" hidden="until-found">
+          <div class="ai-deep-grid" style="margin-block-end: 1rem;">
+            <article class="ai-card card-blue">
+              <div class="ai-card-top"><h3>4G EPC (VNFs) on OpenStack</h3></div>
+              <p class="ai-tech">In 4G/LTE &amp; VoLTE, network functions—<strong>MME</strong>, <strong>SGW</strong>, <strong>PGW</strong>, <strong>HSS</strong>, <strong>PCRF</strong>, and <strong>IMS</strong>—run as <strong>VNFs</strong> (VMs) on OpenStack NFVI.<br>
+              <strong>Key tuning:</strong> <strong>SR-IOV</strong> &amp; <strong>DPDK</strong> bypass the slow kernel bridge for wire-speed packets, paired with <strong>HugePages</strong> (2M/1G), <strong>NUMA pinning</strong>, and dedicated CPUs (<code>emulatorpin</code>/<code>cpu_dedicated_set</code>).</p>
+            </article>
+            <article class="ai-card card-red">
+              <div class="ai-card-top"><h3>5G Core &amp; RAN (CNFs) on OpenShift</h3></div>
+              <p class="ai-tech">In 5G SA/NSA, control &amp; user plane split into cloud-native microservices (<strong>CNFs</strong>): <strong>AMF</strong>, <strong>SMF</strong>, <strong>UPF</strong>, <strong>NRF</strong>, <strong>UDM</strong>, <strong>AUSF</strong>, and <strong>PCF</strong>—plus edge <strong>vDU/vCU</strong> on Single Node OpenShift (SNO).<br>
+              <strong>Must-know CNF enablers:</strong> <strong>Multus CNI</strong> (multiple NICs per Pod), <strong>SR-IOV Network Operator</strong>, <strong>SCTP</strong> signaling, <strong>PTP</strong> nanosecond clock sync, and real-time kernels (<code>PREEMPT_RT</code>).</p>
+            </article>
+            <article class="ai-card card-green">
+              <div class="ai-card-top"><h3>Nokia &amp; Ericsson Vendor Landscape</h3></div>
+              <p class="ai-tech">Tier-1 operators like <strong>Airtel</strong> and <strong>Jio</strong> run massive nationwide multi-vendor 4G/5G stacks where OpenStack &amp; Kubernetes/OpenShift power the underlying cloud:<br>
+              • <strong>Nokia:</strong> <strong>CBIS</strong> (OpenStack-based NFVI), <strong>CBAM</strong> (VNF lifecycle), &amp; <strong>NCS</strong> / Kubernetes/OpenShift for 5G Core &amp; Cloud RAN.<br>
+              • <strong>Ericsson:</strong> <strong>CEE</strong> (Cloud Execution Environment, OpenStack NFVI) &amp; <strong>CNIS</strong> (Cloud Native Infrastructure Solution) running dual-mode 5G Core (EPC + 5GC) &amp; Cloud RAN.</p>
+            </article>
+          </div>
+          <div class="safety-strip" style="background: var(--yellow-soft); margin-block-end: 0.9rem;">
+            <span aria-hidden="true">🖥️</span>
+            <div>
+              <strong>How to Host a Private Cloud on Nokia AirFrame (4 Simple Steps)</strong>
+              <p>
+                <strong>1. Size &amp; Zone the Rack:</strong> Separate AirFrame servers into <em>Controllers</em> (3+ HA), <em>Compute</em> (SR-IOV/DPDK NICs &amp; balanced NUMA), <em>Storage</em> (NVMe/SSD for Ceph), and optional <em>Edge/GPU</em> nodes.<br>
+                <strong>2. BIOS, BMC &amp; VLAN Prep:</strong> Update firmware over Redfish/IPMI; enable VT-x/VT-d (IOMMU), SR-IOV, &amp; performance power profile (disable deep C-states). Carve ToR switch VLANs for Provisioning (PXE/virtual media), Management, Internal API, Ceph Storage, and Tenant/Provider networks.<br>
+                <strong>3. Bootstrap the Cloud (Seed / Undercloud):</strong> Install <strong>Nokia CBIS</strong> (OpenStack NFVI) or <strong>Red Hat OpenStack / OpenShift Bare Metal</strong> using a declarative config (<code>user_config.yaml</code> / Ironic / Assisted Installer) to image the AirFrame blades automatically.<br>
+                <strong>4. Verify &amp; Automate Day-2:</strong> Confirm Ceph <code>HEALTH_OK</code>, HugePages, CPU pinning, SR-IOV VFs, &amp; PTP clock sync—then wrap ongoing patching, config drift checks, and etcd/Galera backups in <strong>Ansible</strong> + <strong>Bash</strong> pipelines.
+              </p>
+            </div>
+          </div>
+
+          <div class="safety-strip" style="background: var(--purple-soft);">
+            <span aria-hidden="true">📡</span>
+            <div>
+              <strong>Telco Interview Golden Tip (How to impress panels!)</strong>
+              <p>Connect the dots end-to-end: <em>"When a UPF Pod drops packets, I don't stop at <code>oc get pods</code>—I verify Multus secondary interface bindings, SR-IOV VF allocation, NUMA alignment (<code>TopologyManager</code>), HugePages exhaustion, and NIC ring buffers/PTP sync on the underlying host."</em></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CLI Grammar Trick -->
+        <div role="tabpanel" id="pro-panel-cli" aria-labelledby="pro-tab-cli" hidden="until-found">
+          <div class="ai-deep-grid" style="margin-block-end: 1rem;">
+            <article class="ai-card card-blue">
+              <div class="ai-card-top"><h3>OpenStack = NOUN first</h3></div>
+              <p class="ai-kid"><code>openstack &lt;THING&gt; &lt;ACTION&gt; [name]</code></p>
+              <p class="ai-tech">Think Yoda-style: <em>"Server list. Volume create. Network show."</em><br>
+              Once you know 6 verbs (<code>list</code>, <code>show</code>, <code>create</code>, <code>delete</code>, <code>set</code>, <code>unset</code>) and 6 nouns (<code>server</code>, <code>network</code>, <code>port</code>, <code>volume</code>, <code>image</code>, <code>flavor</code>), you already know 36+ commands without memorizing!</p>
+            </article>
+            <article class="ai-card card-red">
+              <div class="ai-card-top"><h3>OpenShift / K8s = VERB first</h3></div>
+              <p class="ai-kid"><code>oc &lt;ACTION&gt; &lt;THING&gt; [name]</code></p>
+              <p class="ai-tech">Normal English sentences: <em>"Get pods. Describe route. Delete deploy."</em><br>
+              Master 7 verbs (<code>get</code>, <code>describe</code>, <code>apply</code>, <code>delete</code>, <code>logs</code>, <code>exec</code>, <code>scale</code>) and 7 nouns (<code>po</code>, <code>deploy</code>, <code>svc</code>, <code>route</code>, <code>nodes</code>, <code>co</code>, <code>mcp</code>) and you own Day-2 ops.</p>
+            </article>
+          </div>
+          <div class="compare-wrap">
+            <table class="compare-table">
+              <caption>Instant Mental Translation: OpenStack ⇄ OpenShift</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Goal</th>
+                  <th scope="col">OpenStack (Noun → Verb)</th>
+                  <th scope="col">OpenShift (Verb → Noun)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">List everything</th><td><code>openstack server list</code></td><td><code>oc get pods -A</code></td></tr>
+                <tr><th scope="row">Inspect one item</th><td><code>openstack server show &lt;id&gt;</code></td><td><code>oc describe pod &lt;name&gt;</code></td></tr>
+                <tr><th scope="row">Watch live output</th><td><code>openstack console log show &lt;id&gt;</code></td><td><code>oc logs -f &lt;pod&gt;</code></td></tr>
+                <tr><th scope="row">Create / change</th><td><code>openstack server create ...</code></td><td><code>oc apply -f app.yaml</code></td></tr>
+                <tr><th scope="row">Remove</th><td><code>openstack server delete &lt;id&gt;</code></td><td><code>oc delete pod &lt;name&gt;</code></td></tr>
+                <tr><th scope="row">Script-friendly output</th><td><code>-f value -c status</code></td><td><code>-o jsonpath='{.status.phase}'</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top: 0.75rem; color: var(--ink-muted); font-size: 0.9rem;"><strong>Pro cheat:</strong> Enable shell autocomplete once (<code>source &lt;(oc completion bash)</code> and <code>source &lt;(openstack complete)</code>) and use <code>oc explain &lt;resource&gt;</code> or <code>--help</code> instead of memorizing flags!</p>
         </div>
 
         <!-- Production Ansible -->
