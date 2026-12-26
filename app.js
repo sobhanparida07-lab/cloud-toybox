@@ -1062,3 +1062,191 @@ document.getElementById('pg-reset-cloud')?.addEventListener('click', () => {
 
 appendTerm('👋 Welcome to the Virtual Bash & Cloud Playground!\nClick "Run Script" on the left or type "help" below.', 'term-ok');
 renderCloudState();
+
+// ---------------------------------------------------------------------------
+// 11. Read-Aloud Audio Mode (Web Speech API)
+// ---------------------------------------------------------------------------
+(function setupReadAloud() {
+  if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return;
+
+  const synth = window.speechSynthesis;
+  let voices = [];
+  let selectedVoice = null;
+  let rate = 1;
+  let readingSection = null;
+  let readingQueue = [];
+  let queueIdx = 0;
+  let isPaused = false;
+
+  function loadVoices() {
+    voices = synth.getVoices().filter((v) => /^en/i.test(v.lang));
+    if (!selectedVoice && voices.length) {
+      selectedVoice =
+        voices.find((v) => /natural|samantha|google us english|daniel|karen/i.test(v.name)) ||
+        voices[0];
+    }
+  }
+  loadVoices();
+  synth.addEventListener?.('voiceschanged', loadVoices);
+
+  // Floating Listen Dock
+  const dock = document.createElement('div');
+  dock.className = 'tts-dock';
+  dock.setAttribute('role', 'region');
+  dock.setAttribute('aria-label', 'Read aloud audio controls');
+  dock.innerHTML = `
+    <button type="button" class="tts-btn" id="tts-read-all">🔊 Listen to Page</button>
+    <button type="button" class="tts-btn tts-btn-alt" id="tts-pause" disabled>⏸ Pause</button>
+    <button type="button" class="tts-btn tts-btn-alt" id="tts-stop" disabled>⏹ Stop</button>
+    <select class="tts-rate" id="tts-rate" aria-label="Reading speed">
+      <option value="0.85">0.85×</option>
+      <option value="1" selected>1.0×</option>
+      <option value="1.15">1.15×</option>
+      <option value="1.35">1.35×</option>
+      <option value="1.6">1.6×</option>
+    </select>
+    <span class="tts-status" id="tts-status" aria-live="polite">Tap any chapter's Listen button or press Listen to Page</span>
+  `;
+  document.body.appendChild(dock);
+
+  const btnAll = dock.querySelector('#tts-read-all');
+  const btnPause = dock.querySelector('#tts-pause');
+  const btnStop = dock.querySelector('#tts-stop');
+  const selRate = dock.querySelector('#tts-rate');
+  const statusEl = dock.querySelector('#tts-status');
+
+  const sections = Array.from(document.querySelectorAll('main section[id]'));
+
+  // Inject Listen button into every chapter header
+  sections.forEach((sec) => {
+    const head = sec.querySelector('.section-head') || sec.querySelector('.hero-copy');
+    if (!head) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'section-listen-btn';
+    btn.innerHTML = '<span aria-hidden="true">🔊</span><span>Listen to this section</span>';
+    btn.addEventListener('click', () => {
+      if (readingSection === sec && synth.speaking) {
+        stopSpeech();
+      } else {
+        readingQueue = [sec];
+        queueIdx = 0;
+        speakCurrent();
+      }
+    });
+    head.appendChild(btn);
+  });
+
+  function extractReadableText(sec) {
+    const clone = sec.cloneNode(true);
+    // Skip interactive controls, code blocks, textareas, and listen buttons
+    clone.querySelectorAll('pre, code, textarea, input, select, button, .code-shell, .pg-editor-card, .pg-terminal, .confetti-layer, .section-listen-btn').forEach((el) => el.remove());
+    return clone.innerText
+      .replace(/\s+/g, ' ')
+      .replace(/[🏙️🍕🤖🧱⭐☀️🌙🔑🛣️🌟📁🫛🚪🚀🛡️💾🪣🏎️🦾🐳☸️👑🐙🧹🏗️⚡💬🔁🎉✅⬜💡📋▶⏸⏹🔊]/g, '')
+      .trim();
+  }
+
+  function clearActiveUI() {
+    document.querySelectorAll('.section.is-reading-now').forEach((s) => s.classList.remove('is-reading-now'));
+    document.querySelectorAll('.section-listen-btn.is-speaking').forEach((b) => {
+      b.classList.remove('is-speaking');
+      b.innerHTML = '<span aria-hidden="true">🔊</span><span>Listen to this section</span>';
+    });
+  }
+
+  function syncButtons(active) {
+    btnPause.disabled = !active;
+    btnStop.disabled = !active;
+    btnPause.textContent = isPaused ? '▶ Resume' : '⏸ Pause';
+  }
+
+  function stopSpeech() {
+    readingQueue = [];
+    queueIdx = 0;
+    readingSection = null;
+    isPaused = false;
+    synth.cancel();
+    clearActiveUI();
+    syncButtons(false);
+    statusEl.textContent = 'Stopped. Ready whenever you want to listen!';
+  }
+
+  function speakCurrent() {
+    synth.cancel();
+    clearActiveUI();
+    if (queueIdx >= readingQueue.length) {
+      readingSection = null;
+      isPaused = false;
+      syncButtons(false);
+      statusEl.textContent = 'Finished reading! 🎉';
+      return;
+    }
+
+    const sec = readingQueue[queueIdx];
+    readingSection = sec;
+    isPaused = false;
+    const title = sec.querySelector('h1, h2')?.textContent?.trim() || 'Section';
+    const text = extractReadableText(sec);
+    if (!text) {
+      queueIdx++;
+      speakCurrent();
+      return;
+    }
+
+    sec.classList.add('is-reading-now');
+    const secBtn = sec.querySelector('.section-listen-btn');
+    if (secBtn) {
+      secBtn.classList.add('is-speaking');
+      secBtn.innerHTML = '<span aria-hidden="true">⏹</span><span>Stop listening</span>';
+    }
+    sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.rate = rate;
+    if (selectedVoice) utter.voice = selectedVoice;
+    utter.onend = () => {
+      if (readingSection !== sec) return;
+      queueIdx++;
+      speakCurrent();
+    };
+    utter.onerror = () => {
+      if (readingSection === sec) stopSpeech();
+    };
+
+    syncButtons(true);
+    statusEl.textContent = `Reading: ${title}`;
+    synth.speak(utter);
+  }
+
+  btnAll.addEventListener('click', () => {
+    readingQueue = sections.filter((s) => s.id !== 'playground' && s.id !== 'share');
+    queueIdx = 0;
+    speakCurrent();
+  });
+
+  btnPause.addEventListener('click', () => {
+    if (!synth.speaking) return;
+    if (isPaused) {
+      synth.resume();
+      isPaused = false;
+      statusEl.textContent = `Resumed: ${readingSection?.querySelector('h1, h2')?.textContent?.trim() || ''}`;
+    } else {
+      synth.pause();
+      isPaused = true;
+      statusEl.textContent = 'Paused';
+    }
+    syncButtons(true);
+  });
+
+  btnStop.addEventListener('click', stopSpeech);
+
+  selRate.addEventListener('change', () => {
+    rate = Number(selRate.value) || 1;
+    if (readingSection && synth.speaking) {
+      speakCurrent();
+    }
+  });
+
+  window.addEventListener('beforeunload', () => synth.cancel());
+})();

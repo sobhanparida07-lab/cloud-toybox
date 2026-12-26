@@ -1153,3 +1153,90 @@ details:not([open])::details-content { block-size: 0; }
 @media (max-width: 860px) {
   .pg-grid { grid-template-columns: 1fr; }
 }
+
+/* Read-Aloud Audio Player & Per-Section Listen Buttons */
+.section-listen-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-block-start: 0.65rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  background: var(--yellow-soft);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--shadow);
+  transition: transform 0.12s, background 0.15s;
+}
+.section-listen-btn:hover { transform: translate(-1px, -1px); }
+.section-listen-btn.is-speaking {
+  background: var(--green-soft);
+  border-color: var(--green);
+}
+
+.section.is-reading-now {
+  outline: 3px dashed var(--green);
+  outline-offset: 8px;
+  border-radius: var(--radius);
+}
+
+.tts-dock {
+  position: fixed;
+  inset-block-end: 1rem;
+  inset-inline-end: 1rem;
+  z-index: 120;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  max-inline-size: min(94dvw, 500px);
+  padding: 0.65rem 0.85rem;
+  border-radius: 16px;
+  border: 2.5px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  backdrop-filter: blur(10px);
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+.tts-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.38rem 0.72rem;
+  border-radius: 10px;
+  border: 2px solid var(--border);
+  background: var(--blue);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+.tts-btn-alt {
+  background: var(--surface-alt);
+  color: var(--ink);
+}
+.tts-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.tts-rate {
+  padding: 0.32rem 0.45rem;
+  border-radius: 8px;
+  border: 2px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 0.8rem;
+}
+.tts-status {
+  flex: 1 1 100%;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.site-footer { padding-block-end: 5.5rem; }
