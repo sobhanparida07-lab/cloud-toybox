@@ -1487,3 +1487,36 @@ renderCloudState();
     input.value = '';
   });
 })();
+
+// ---------------------------------------------------------------------------
+// 13. Waitlist / Early-Access Capture (Local Demo Storage)
+// ---------------------------------------------------------------------------
+(function setupWaitlist() {
+  const form = document.getElementById('waitlist-form');
+  const emailEl = document.getElementById('waitlist-email');
+  const tierEl = document.getElementById('waitlist-tier');
+  const statusEl = document.getElementById('waitlist-status');
+  if (!form || !emailEl || !tierEl || !statusEl) return;
+
+  document.querySelectorAll('.waitlist-pick').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      tierEl.value = btn.dataset.tier || tierEl.value;
+      emailEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      emailEl.focus();
+    });
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = emailEl.value.trim();
+    const tier = tierEl.value;
+    if (!email) return;
+    try {
+      const list = JSON.parse(localStorage.getItem('cloud-toybox-waitlist') || '[]');
+      list.push({ email, tier, savedAt: new Date().toISOString() });
+      localStorage.setItem('cloud-toybox-waitlist', JSON.stringify(list));
+    } catch {}
+    statusEl.textContent = `✅ Saved locally for "${tier}" (${email}). Connect Buttondown, Formspree, or Stripe to collect real signups!`;
+    emailEl.value = '';
+  });
+})();
