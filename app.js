@@ -1302,12 +1302,12 @@ renderCloudState();
         'AirFrame private cloud in 4 steps: 1) Size controllers/compute/storage, 2) BIOS/IOMMU/SR-IOV/VLAN prep, 3) Bootstrap via CBIS or Red Hat Director/Ironic/Assisted Installer, 4) Validate Ceph HEALTH_OK, HugePages, PTP & automate Day-2 with Ansible.'
     },
     {
-      keys: ['enterprise', 'corporate', 'it ', 'difference', 'compare', 'vs'],
-      title: 'Telco Cloud vs Enterprise IT',
+      keys: ['enterprise', 'corporate', 'it ', 'difference', 'compare', 'vs', 'devops', 'cicd', 'ci/cd', 'gitops', 'argo', 'tekton', 'developer'],
+      title: 'IT Software Dev / DevOps vs Telco Cloud',
       ans:
-        'Same OpenStack code, opposite tuning:\n' +
-        '• Enterprise IT: density & self-service (CPU/RAM overcommit, OVN/VXLAN overlays, Floating IPs, Terraform/Ansible).\n' +
-        '• Telco Cloud: 99.999% uptime & deterministic latency (CPU pinning, NUMA, HugePages, SR-IOV/DPDK, PTP clock sync, strict vendor certification).'
+        'Same OpenStack + OpenShift stack, opposite tuning:\n' +
+        '• IT Dev & DevOps: fast releases, CI/CD (Tekton/Jenkins/GitLab CI), GitOps (Argo CD), ephemeral OpenStack PR labs via Terraform/Ansible, CPU/RAM overcommit, microservices, Prometheus/Grafana/OpenTelemetry.\n' +
+        '• Telco Cloud: 99.999% uptime & deterministic latency (CPU pinning, NUMA, HugePages, SR-IOV/DPDK, Multus, PTP clock sync).'
     },
     {
       keys: ['503', 'route', 'openshift', 'ingress', 'haproxy', 'scc', 'mco', 'etcd', 'rhcos'],

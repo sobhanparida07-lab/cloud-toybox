@@ -601,6 +601,7 @@ ceph df   # how full is the backpack?</code></pre>
           <button type="button" role="tab" id="pro-tab-os" aria-selected="true" focusgroupstart data-pro-panel="pro-panel-os">OpenStack Internals</button>
           <button type="button" role="tab" id="pro-tab-oc" aria-selected="false" data-pro-panel="pro-panel-oc">OpenShift Day-2 Ops</button>
           <button type="button" role="tab" id="pro-tab-telco" aria-selected="false" data-pro-panel="pro-panel-telco">Telco Cloud (4G/5G)</button>
+          <button type="button" role="tab" id="pro-tab-itdev" aria-selected="false" data-pro-panel="pro-panel-itdev">IT Dev &amp; DevOps</button>
           <button type="button" role="tab" id="pro-tab-cli" aria-selected="false" data-pro-panel="pro-panel-cli">CLI Grammar Trick</button>
           <button type="button" role="tab" id="pro-tab-ansible" aria-selected="false" data-pro-panel="pro-panel-ansible">Production Ansible</button>
           <button type="button" role="tab" id="pro-tab-interview" aria-selected="false" data-pro-panel="pro-panel-interview">Interview Q&amp;A Bank</button>
@@ -688,6 +689,44 @@ ceph df   # how full is the backpack?</code></pre>
               <strong>Telco Interview Golden Tip (How to impress panels!)</strong>
               <p>Connect the dots end-to-end: <em>"When a UPF Pod drops packets, I don't stop at <code>oc get pods</code>—I verify Multus secondary interface bindings, SR-IOV VF allocation, NUMA alignment (<code>TopologyManager</code>), HugePages exhaustion, and NIC ring buffers/PTP sync on the underlying host."</em></p>
             </div>
+          </div>
+        </div>
+
+        <!-- IT Software Dev & DevOps -->
+        <div role="tabpanel" id="pro-panel-itdev" aria-labelledby="pro-tab-itdev" hidden="until-found">
+          <div class="ai-deep-grid" style="margin-block-end: 1rem;">
+            <article class="ai-card card-blue">
+              <div class="ai-card-top"><h3>CI/CD &amp; GitOps Delivery</h3></div>
+              <p class="ai-tech">In IT product teams, developers push code to Git and never SSH into production servers.<br>
+              <strong>Pipeline:</strong> <em>Git Commit</em> → <strong>OpenShift Pipelines (Tekton) / Jenkins / GitLab CI</strong> builds &amp; scans the Docker image → pushes to Registry → <strong>OpenShift GitOps (Argo CD)</strong> syncs <code>dev</code>, <code>staging</code>, and <code>prod</code> automatically with Blue/Green or Canary rollouts.</p>
+            </article>
+            <article class="ai-card card-green">
+              <div class="ai-card-top"><h3>Ephemeral Dev/QA Labs (OpenStack)</h3></div>
+              <p class="ai-tech">Engineering teams use <strong>OpenStack</strong> as a private AWS to give every developer or Pull Request its own isolated sandbox—without surprise public-cloud bills.<br>
+              <strong>Workflow:</strong> <strong>Terraform</strong> spins up VMs/networks/Cinder disks → <strong>Ansible</strong> installs dependencies → <strong>Bash</strong> runs smoke tests → destroys the lab automatically when the PR closes.</p>
+            </article>
+            <article class="ai-card card-yellow">
+              <div class="ai-card-top"><h3>Microservices, Data &amp; Observability</h3></div>
+              <p class="ai-tech">Modern IT apps (banking, e-commerce, SaaS) run Python/Node/Java microservices on <strong>OpenShift</strong> backed by Operator-managed databases (PostgreSQL, Kafka, Redis), persistent <strong>Ceph</strong> PVCs &amp; S3 buckets (RGW), and full telemetry: <strong>Prometheus</strong> (metrics), <strong>Grafana</strong> (dashboards), <strong>Loki/ELK</strong> (logs), and <strong>OpenTelemetry</strong> (traces).</p>
+            </article>
+          </div>
+          <div class="compare-wrap">
+            <table class="compare-table">
+              <caption>Same Stack, Two Worlds: Telco Cloud vs IT Software Development</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Focus</th>
+                  <th scope="col">Telco Cloud (4G/5G)</th>
+                  <th scope="col">IT Dev &amp; DevOps</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Goal</th><td>99.999% uptime &amp; deterministic latency</td><td>Fast releases, developer velocity &amp; cost efficiency</td></tr>
+                <tr><th scope="row">Compute tuning</th><td>CPU pinning, NUMA, HugePages, <code>PREEMPT_RT</code></td><td>CPU/RAM overcommit &amp; horizontal pod autoscaling</td></tr>
+                <tr><th scope="row">Networking</th><td>SR-IOV, DPDK, Multus, SCTP, PTP sync</td><td>OVN-Kubernetes overlays, Routes, Ingress &amp; service mesh</td></tr>
+                <tr><th scope="row">Deployment style</th><td>Certified VNF/CNF bundles (CBIS/CEE/CNIS)</td><td>Continuous CI/CD, GitOps (Argo CD), Canary/Blue-Green</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
 
