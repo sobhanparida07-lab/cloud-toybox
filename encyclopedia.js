@@ -343,6 +343,30 @@
     {
       cat: 'devops',
       badge: 'DevOps & SRE',
+      title: 'GitOps Drift Detection, Self-Heal & Prune',
+      body: 'Manual `oc edit` or `oc scale` in production creates drift—the live cluster no longer matches Git.',
+      bullets: [
+        'Argo CD continuously diffs Git desired state vs live Kubernetes/OpenShift objects and flags OutOfSync instantly.',
+        'syncPolicy.automated.selfHeal: true automatically reverts unauthorized manual changes back to Git.',
+        'syncPolicy.automated.prune: true removes orphaned resources deleted from Git (use carefully on PVCs/Namespaces).'
+      ],
+      cmd: 'argocd app diff my-app-prod\noc get applications -n openshift-gitops\n# Check sync status:\nargocd app get my-app-prod --show-operation'
+    },
+    {
+      cat: 'devops',
+      badge: 'DevOps & SRE',
+      title: 'Real-Time Log & Telemetry Correlation',
+      body: 'Tailing one Pod log fails at scale—senior SREs jump directly from error spike → trace_id → exact log line.',
+      bullets: [
+        'OpenShift: correlate Prometheus 5xx/p95 burn rate → OpenTelemetry trace_id (Tempo/Jaeger) → Loki error log line via LogQL.',
+        'OpenStack: correlate API latency/500s using the single req-<uuid> across nova-api, scheduler, conductor, neutron, and compute logs.',
+        'Ship structured JSON logs (timestamp, level, service, trace_id, req_id) so machines and alerts can query instantly.'
+      ],
+      cmd: '# Loki LogQL query\n{namespace="orders"} |= "timeout" | json | status >= 500\n# OpenStack correlation\ngrep "req-<uuid>" /var/log/nova/*.log /var/log/neutron/*.log'
+    },
+    {
+      cat: 'devops',
+      badge: 'DevOps & SRE',
       title: 'Observability & SRE: Metrics, Logs, Traces & SLOs',
       body: 'Monitoring tells you THAT something broke; observability lets you discover WHY even for brand-new failure modes.',
       bullets: [
