@@ -1270,3 +1270,220 @@ renderCloudState();
 
   window.addEventListener('beforeunload', () => synth.cancel());
 })();
+
+// ---------------------------------------------------------------------------
+// 12. Built-in AI Study Copilot ("Cloud Copilot" — instant, offline-ready)
+// ---------------------------------------------------------------------------
+(function setupAICopilot() {
+  const knowledge = [
+    {
+      keys: ['nova', 'boot', 'error', 'build', 'stuck', 'scheduler', 'placement', 'triage'],
+      title: 'Nova VM Boot & Triage',
+      ans:
+        'Nova flow: nova-api → Keystone check → nova-conductor + Placement (filter/weigh traits, NUMA, GPU) → nova-scheduler → nova-compute (Glance + Neutron VIF + Cinder RBD) → libvirt/QEMU.\n\n' +
+        'Fast triage:\n• openstack server show <id>  (grab fault & req-id)\n• grep req-<id> across scheduler/conductor/compute logs\n• Check RabbitMQ queues, Galera wsrep_cluster_size & Ceph status.'
+    },
+    {
+      keys: ['nfv', 'sdn', 'vnf', 'cnf', 'ovs', 'ovn', 'dpdk', 'sriov', 'sr-iov', 'hugepage', 'numa'],
+      title: 'NFV vs SDN in Linux & Telco Cloud',
+      ans:
+        '• NFV replaces hardware boxes (firewall, MME, PGW, UPF) with software running on Linux servers (KVM VMs = VNFs; Pods = CNFs). Speed comes from DPDK, SR-IOV, HugePages (2M/1G), CPU pinning, NUMA alignment & PREEMPT_RT.\n' +
+        '• SDN separates the control brain (OVN / OVN-Kubernetes) from forwarding (OVS / Linux bridges). Multus CNI gives 5G Pods multiple isolated NICs.\n\n' +
+        'Memory hook: NFV = WHAT runs as software. SDN = HOW packets are steered.'
+    },
+    {
+      keys: ['telco', '5g', '4g', 'nokia', 'ericsson', 'airtel', 'jio', 'airframe', 'cbis', 'cbam', 'ncs', 'cee', 'cnis'],
+      title: 'Telco Cloud: Nokia, Ericsson & AirFrame',
+      ans:
+        '• 4G EPC (MME/SGW/PGW/IMS) runs as VNFs on OpenStack NFVI.\n' +
+        '• 5G SA (AMF/SMF/UPF/NRF/UDM/PCF) & vDU/vCU run as CNFs on OpenShift/Kubernetes.\n' +
+        '• Nokia stack: CBIS (OpenStack NFVI), CBAM (VNF LCM), NCS (container platform) on AirFrame racks.\n' +
+        '• Ericsson stack: CEE (OpenStack NFVI) & CNIS (cloud-native 5G Core).\n\n' +
+        'AirFrame private cloud in 4 steps: 1) Size controllers/compute/storage, 2) BIOS/IOMMU/SR-IOV/VLAN prep, 3) Bootstrap via CBIS or Red Hat Director/Ironic/Assisted Installer, 4) Validate Ceph HEALTH_OK, HugePages, PTP & automate Day-2 with Ansible.'
+    },
+    {
+      keys: ['enterprise', 'corporate', 'it ', 'difference', 'compare', 'vs'],
+      title: 'Telco Cloud vs Enterprise IT',
+      ans:
+        'Same OpenStack code, opposite tuning:\n' +
+        '• Enterprise IT: density & self-service (CPU/RAM overcommit, OVN/VXLAN overlays, Floating IPs, Terraform/Ansible).\n' +
+        '• Telco Cloud: 99.999% uptime & deterministic latency (CPU pinning, NUMA, HugePages, SR-IOV/DPDK, PTP clock sync, strict vendor certification).'
+    },
+    {
+      keys: ['503', 'route', 'openshift', 'ingress', 'haproxy', 'scc', 'mco', 'etcd', 'rhcos'],
+      title: 'OpenShift 503 Triage & Day-2 Ops',
+      ans:
+        'Route returning 503? Check 4 things:\n' +
+        '1. oc get pods (Running + Ready probe passing?)\n' +
+        '2. oc get endpoints (does Service selector match Pod labels?)\n' +
+        '3. Route targetPort & TLS mode (edge / passthrough / reencrypt)\n' +
+        '4. NetworkPolicies & HAProxy router logs.\n\n' +
+        'Day-2 checks: oc get co, oc get mcp, cluster-backup.sh for etcd, and oc adm must-gather.'
+    },
+    {
+      keys: ['bash', 'ansible', 'python', 'terraform', 'optimal', 'script', 'playbook', 'automate'],
+      title: 'Bash vs Ansible vs Terraform vs Python',
+      ans:
+        'Interview-ready rule:\n' +
+        '• Bash: quick CLI glue, CI wrappers & emergency triage (always use set -euo pipefail).\n' +
+        '• Terraform: declarative infra lifecycle & drift detection (networks/VMs/volumes).\n' +
+        '• Ansible: idempotent Day-2 ops, patching & multi-host orchestration (--check --diff, vault).\n' +
+        '• Python (openstacksdk / k8s client): complex API logic, retries, tests & big scripts.'
+    },
+    {
+      keys: ['command', 'remember', 'cli', 'grammar', 'forget', 'oc ', 'kubectl', 'openstack'],
+      title: 'CLI Grammar Trick',
+      ans:
+        '• OpenStack = NOUN first:  openstack <THING> <ACTION>  (e.g., openstack server list)\n' +
+        '• OpenShift = VERB first:  oc <ACTION> <THING>         (e.g., oc get pods)\n\n' +
+        'Tip: enable autocomplete once:\n  source <(oc completion bash)\n  source <(openstack complete)'
+    },
+    {
+      keys: ['ai', 'vllm', 'kserve', 'keda', 'lightspeed', 'ironic', 'cyborg', 'gpu', 'mig', 'modelcar'],
+      title: 'How AI Changed OpenStack & OpenShift',
+      ans:
+        '• OpenStack: Ironic powers bare-metal GPU clouds (no hypervisor penalty); Cyborg tracks & slices GPUs (MIG/SR-IOV) securely per project.\n' +
+        '• OpenShift AI: vLLM uses PagedAttention for high-throughput LLM serving; KServe RawDeployment supports canary rollouts; KEDA autoscales on queue length & ITL (not CPU!); OpenShift Lightspeed is the built-in console AI copilot.'
+    },
+    {
+      keys: ['ceph', 'storage', 'rbd', 'rgw', 'cephfs', 'pg', 'osd', 'cinder', 'swift'],
+      title: 'Ceph Storage Quick Guide',
+      ans:
+        'Ceph gives you 3 storage types in one cluster:\n' +
+        '• RBD = Block disks (for Cinder & OpenShift PVCs)\n' +
+        '• CephFS = Shared filesystem\n' +
+        '• RGW = S3-compatible object buckets (backups & AI model weights)\n\n' +
+        'Degraded PGs? Run: ceph status, ceph health detail, and ceph osd df—never delete OSDs blindly while below min_size.'
+    },
+    {
+      keys: ['docker', 'kubernetes', 'k8s', 'container', 'pod', 'deployment'],
+      title: 'Docker vs Kubernetes vs OpenShift',
+      ans:
+        '• Docker = 1 lunchbox (Dockerfile → Image → Container).\n' +
+        '• Kubernetes (K8s) = Captain steering fleets of Pods across Nodes.\n' +
+        '• OpenShift = Kubernetes + RHCOS + SCC security + Routes + Operators + AI.'
+    },
+    {
+      keys: ['quiz', 'test', 'interview', 'ask me'],
+      title: 'Quick Interview Challenge',
+      ans:
+        'Senior Interview Question:\n' +
+        '"A 5G UPF Pod on OpenShift is dropping packets under load, even though oc get pods shows Running. What 5 layers do you inspect?"\n\n' +
+        'Hint: think Multus, SR-IOV VFs, NUMA/TopologyManager, HugePages, and NIC ring buffers/PTP sync! (Type "nfv" or "telco" for a refresher.)'
+    }
+  ];
+
+  function answerQuery(q) {
+    const clean = q.toLowerCase();
+    let best = null;
+    let bestScore = 0;
+    knowledge.forEach((item) => {
+      const score = item.keys.reduce((s, k) => s + (clean.includes(k) ? 1 : 0), 0);
+      if (score > bestScore) { bestScore = score; best = item; }
+    });
+    if (best) return `${best.title}\n\n${best.ans}`;
+    return (
+      'I can help you with OpenStack internals, OpenShift Day-2 ops, Telco Cloud (4G/5G, Nokia/Ericsson, AirFrame), ' +
+      'NFV vs SDN, CLI grammar tricks, Bash vs Ansible vs Terraform vs Python, Ceph, Docker/K8s, and AI (vLLM/Ironic/Cyborg).\n\n' +
+      'Try asking: "Nova ERROR triage", "Route 503 fix", "NFV vs SDN", or "Quiz me"!'
+    );
+  }
+
+  function speakShort(text) {
+    if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text.replace(/[•→]/g, ' '));
+    u.rate = 1.02;
+    window.speechSynthesis.speak(u);
+  }
+
+  const fab = document.createElement('button');
+  fab.type = 'button';
+  fab.className = 'ai-fab';
+  fab.setAttribute('aria-expanded', 'false');
+  fab.setAttribute('aria-controls', 'ai-copilot-drawer');
+  fab.innerHTML = '<span aria-hidden="true">🤖</span><span>Ask AI Copilot</span>';
+
+  const drawer = document.createElement('section');
+  drawer.id = 'ai-copilot-drawer';
+  drawer.className = 'ai-drawer';
+  drawer.hidden = true;
+  drawer.setAttribute('aria-label', 'Cloud Toybox AI Copilot');
+  drawer.innerHTML = `
+    <div class="ai-drawer-head">
+      <strong>🤖 Cloud Copilot (Offline AI Mentor)</strong>
+      <button type="button" class="ai-close-btn" id="ai-close-btn" aria-label="Close AI Copilot">✕</button>
+    </div>
+    <div class="ai-messages" id="ai-messages" aria-live="polite"></div>
+    <div class="ai-quick-chips">
+      <button type="button" class="ai-qchip" data-q="Nova ERROR triage">Nova triage</button>
+      <button type="button" class="ai-qchip" data-q="Route 503 fix">Route 503</button>
+      <button type="button" class="ai-qchip" data-q="NFV vs SDN">NFV vs SDN</button>
+      <button type="button" class="ai-qchip" data-q="Nokia Ericsson AirFrame">Telco 5G</button>
+      <button type="button" class="ai-qchip" data-q="Bash vs Ansible vs Python">Bash vs Ansible</button>
+      <button type="button" class="ai-qchip" data-q="Quiz me">Interview quiz</button>
+    </div>
+    <form class="ai-form" id="ai-form">
+      <input type="text" id="ai-input" placeholder="Ask OpenStack, OpenShift, Telco, AI..." autocomplete="off" aria-label="Ask the AI Copilot">
+      <button type="submit" class="ai-send-btn">Ask</button>
+    </form>
+  `;
+
+  document.body.appendChild(fab);
+  document.body.appendChild(drawer);
+
+  const msgsEl = drawer.querySelector('#ai-messages');
+  const form = drawer.querySelector('#ai-form');
+  const input = drawer.querySelector('#ai-input');
+
+  function addMessage(text, isUser = false) {
+    const div = document.createElement('div');
+    div.className = `ai-msg ${isUser ? 'ai-msg-user' : 'ai-msg-bot'}`;
+    div.textContent = text;
+    if (!isUser && 'speechSynthesis' in window) {
+      const sp = document.createElement('button');
+      sp.type = 'button';
+      sp.className = 'ai-msg-speak';
+      sp.textContent = '🔊 Speak';
+      sp.addEventListener('click', () => speakShort(text));
+      div.appendChild(document.createElement('br'));
+      div.appendChild(sp);
+    }
+    msgsEl.appendChild(div);
+    msgsEl.scrollTop = msgsEl.scrollHeight;
+  }
+
+  addMessage(
+    'Hi! I’m your built-in Cloud Copilot—works offline with zero API keys.\n' +
+    'Ask me about OpenStack, OpenShift, Telco 4G/5G (Nokia/Ericsson/AirFrame), NFV/SDN, Ansible, Ceph, or interview prep!'
+  );
+
+  function toggleDrawer(open) {
+    drawer.hidden = !open;
+    fab.setAttribute('aria-expanded', String(open));
+    if (open) input.focus();
+  }
+
+  fab.addEventListener('click', () => toggleDrawer(drawer.hidden));
+  drawer.querySelector('#ai-close-btn').addEventListener('click', () => toggleDrawer(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !drawer.hidden) toggleDrawer(false);
+  });
+
+  drawer.querySelectorAll('.ai-qchip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const q = chip.dataset.q;
+      addMessage(q, true);
+      addMessage(answerQuery(q), false);
+    });
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = input.value.trim();
+    if (!q) return;
+    addMessage(q, true);
+    addMessage(answerQuery(q), false);
+    input.value = '';
+  });
+})();
