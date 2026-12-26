@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloud Toybox — Learn OpenStack, OpenShift &amp; Bash Like a Kid</title>
+  <meta name="description" content="A fun, visual, kid-friendly playground to learn OpenStack, OpenShift, and Bash scripting automation—with toybox analogies, interactive diagrams, flashcards, and real copy-paste scripts.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('color-scheme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = savedTheme;
+      }
+    } catch {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-badge" aria-hidden="true">🧱</span>
+        <span class="brand-text">Cloud <span>Toybox</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary sections">
+        <a href="#big-picture">Big Picture</a>
+        <a href="#openstack">OpenStack</a>
+        <a href="#containers-k8s">Docker &amp; K8s</a>
+        <a href="#openshift">OpenShift</a>
+        <a href="#simulator">Play Lab</a>
+        <a href="#playground">Practice Lab</a>
+        <a href="#toolbelt">Toolbelt</a>
+        <a href="#ai-deep-dive">AI Revolution</a>
+        <a href="#flashcards">Cards</a>
+        <a href="#quiz">Quiz</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="progress-pill" aria-live="polite" title="Your sticker progress">
+          <span aria-hidden="true">⭐</span>
+          <span id="xp-count">0</span>/6
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
+          <span class="theme-icon theme-icon-light" aria-hidden="true">☀️</span>
+          <span class="theme-icon theme-icon-dark" aria-hidden="true">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <!-- Hero -->
+    <section id="top" class="hero" tabindex="-1">
+      <div class="hero-copy">
+        <p class="eyebrow">Free · Open · Made to Share</p>
+        <h1>Learn OpenStack, OpenShift &amp; Bash <span class="highlight">like playing with LEGOs.</span></h1>
+        <p class="lead">
+          Cloud tech sounds scary only because of grown-up words. Turn <strong>OpenStack</strong> into a toy city,
+          <strong>OpenShift</strong> into smart restaurants inside it, and <strong>Bash</strong> into a speedy helper robot
+          that does the boring chores for you.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#big-picture">Start the Story</a>
+          <a class="btn btn-secondary" href="#bash-robot">Build a Bash Robot</a>
+        </div>
+        <ul class="hero-chips" aria-label="What you will learn">
+          <li>🏙️ OpenStack = Build the City</li>
+          <li>🍕 OpenShift = Run the Apps</li>
+          <li>🤖 Bash = Automate Both</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual" aria-label="Visual analogy of OpenStack, OpenShift, and Bash working together">
+        <div class="stack-card stack-bash">
+          <div class="stack-emoji" aria-hidden="true">🤖</div>
+          <div>
+            <strong>Bash Scripting</strong>
+            <p>The fast robot holding your checklist so you press 1 button instead of 50.</p>
+          </div>
+          <span class="stack-tag">Automation</span>
+        </div>
+        <div class="stack-arrow" aria-hidden="true">↓ commands ↓</div>
+        <div class="stack-card stack-openshift">
+          <div class="stack-emoji" aria-hidden="true">🍕</div>
+          <div>
+            <strong>OpenShift (PaaS)</strong>
+            <p>Smart kitchens inside the houses that bake, scale, and fix your apps automatically.</p>
+          </div>
+          <span class="stack-tag">Containers</span>
+        </div>
+        <div class="stack-arrow" aria-hidden="true">↓ runs on top of ↓</div>
+        <div class="stack-card stack-openstack">
+          <div class="stack-emoji" aria-hidden="true">🏙️</div>
+          <div>
+            <strong>OpenStack (IaaS)</strong>
+            <p>The giant box of virtual computers, roads, storage boxes, and security gates.</p>
+          </div>
+          <span class="stack-tag">Infrastructure</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Big Picture -->
+    <section id="big-picture" class="section" tabindex="-1">
+      <div class="section-head">
+        <span class="section-badge badge-yellow">Chapter 1 · 1-Minute Memory Hook</span>
+        <h2>The Toy Town Story</h2>
+        <p>If you remember just this one story, you will never confuse OpenStack, OpenShift, and Bash again.</p>
+      </div>
+
+      <div class="story-grid">
+        <article class="story-card card-blue">
+          <div class="story-num">1</div>
+          <h3>OpenStack builds the houses</h3>
+          <p>Imagine a huge empty table. OpenStack hands you <strong>land, houses (VMs), roads (networks), and backpacks (storage)</strong>. You still decide what furniture goes inside each house.</p>
+          <p class="story-rule"><strong>Remember:</strong> Open<em>Stack</em> = <em>Stack</em>ing the bricks.</p>
+        </article>
+
+        <article class="story-card card-red">
+          <div class="story-num">2</div>
+          <h3>OpenShift runs the shops inside</h3>
+          <p>Now you want to open a pizza shop (your app). OpenShift puts every recipe in a neat <strong>lunchbox (container)</strong>, hires extra chefs when lines get long, and replaces a chef who drops a pan.</p>
+          <p class="story-rule"><strong>Remember:</strong> Open<em>Shift</em> = <em>Shift</em>ing apps around safely.</p>
+        </article>
+
+        <article class="story-card card-green">
+          <div class="story-num">3</div>
+          <h3>Bash is your helper robot</h3>
+          <p>Doing <code>openstack ...</code> and <code>oc ...</code> by hand gets tiring. A <strong>Bash script</strong> is a sticky note of commands that your computer reads top-to-bottom—fast, repeatable, and typo-free.</p>
+          <p class="story-rule"><strong>Remember:</strong> <em>Bash</em> = <em>B</em>oss <em>A</em>round <em>S</em>hell <em>H</em>elpers.</p>
+        </article>
+      </div>
+
+      <div class="compare-wrap">
+        <table class="compare-table">
+          <caption>One-Sentence Memory Palace: Remember the WHOLE cloud stack in 5 seconds!</caption>
+          <thead>
+            <tr>
+              <th scope="col">Tool</th>
+              <th scope="col">1-Word Nickname</th>
+              <th scope="col">Sticky Kid Story</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">OpenStack 🏙️</th><td><strong>City</strong></td><td>Builds the land, houses (VMs), roads (Neutron), &amp; bare-metal GPUs (Ironic).</td></tr>
+            <tr><th scope="row">Ceph 🐙</th><td><strong>Backpack</strong></td><td>Octopus storage holding 3 safe copies of disks, folders, &amp; S3 AI model files.</td></tr>
+            <tr><th scope="row">Docker 🐳</th><td><strong>Lunchbox</strong></td><td>Packs one app + ingredients so it works the exact same everywhere.</td></tr>
+            <tr><th scope="row">Kubernetes ☸️</th><td><strong>Captain</strong></td><td>Steers hundreds of lunchboxes, restarts broken ones, &amp; scales them up.</td></tr>
+            <tr><th scope="row">OpenShift 🍕</th><td><strong>Smart Kitchen</strong></td><td>Kubernetes with safety helmets (SCCs), neon URL signs (Routes), &amp; Operators.</td></tr>
+            <tr><th scope="row">Terraform 🏗️</th><td><strong>Blueprint</strong></td><td>Draws what VMs/networks you want and builds only the missing pieces.</td></tr>
+            <tr><th scope="row">Ansible 🧹</th><td><strong>Decorator</strong></td><td>Walks inside the house with a checklist to install &amp; configure software.</td></tr>
+            <tr><th scope="row">Bash 🤖</th><td><strong>Robot</strong></td><td>Runs your repeatable CLI commands and glues every tool together fast.</td></tr>
+            <tr><th scope="row">AI Stack ⚡</th><td><strong>Turbo Brain</strong></td><td>Cyborg/Ironic GPUs underneath + OpenShift AI, vLLM, KServe &amp; Lightspeed on top!</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="compare-wrap">
+        <table class="compare-table">
+          <caption>Side-by-side cheat sheet</caption>
+          <thead>
+            <tr>
+              <th scope="col">Question</th>
+              <th scope="col">OpenStack 🏙️</th>
+              <th scope="col">OpenShift 🍕</th>
+              <th scope="col">Bash 🤖</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Kid nickname</th>
+              <td>The LEGO City Builder</td>
+              <td>The Smart Pizza Kitchen</td>
+              <td>The Recipe Robot</td>
+            </tr>
+            <tr>
+              <th scope="row">Grown-up name</th>
+              <td>Private Cloud (IaaS)</td>
+              <td>Container Platform (Kubernetes + extras)</td>
+              <td>Command-line Scripting Shell</td>
+            </tr>
+            <tr>
+              <th scope="row">Main CLI tool</th>
+              <td><code>openstack</code></td>
+              <td><code>oc</code> (and <code>kubectl</code>)</td>
+              <td><code>bash script.sh</code></td>
+            </tr>
+            <tr>
+              <th scope="row">Smallest unit</th>
+              <td>Virtual Machine (Instance)</td>
+              <td>Pod (1 or more containers)</td>
+              <td>A single command line</td>
+            </tr>
+            <tr>
+              <th scope="row">Magic power</th>
+              <td>Creates servers, disks &amp; networks on demand</td>
+              <td>Auto-heals, auto-scales &amp; secures apps</td>
+              <td>Loops &amp; automates the other two</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- OpenStack -->
+    <section id="openstack" class="section" tabindex="-1">
+      <div class="section-head">
+        <span class="section-badge badge-blue">Chapter 2 · Meet the City Workers</span>
+        <h2>OpenStack Characters</h2>
+        <p>OpenStack is really a team of friendly specialists. Click any character card to peek at its real job and CLI command.</p>
+      </div>
+
+      <div class="character-grid" id="openstack-grid">
+        <!-- Populated by JS -->
+      </div>
+
+      <section class="accordion-group" aria-labelledby="os-tricks-heading">
+        <h3 id="os-tricks-heading" class="sub-heading">Quick Mnemonics to Remember Them Forever</h3>
+        <div class="accordion">
+          <details>
+            <summary>🔑 How do I remember Keystone vs Glance vs Nova?</summary>
+            <div class="details-body">
+              <p>Think of entering a trampoline park:</p>
+              <ol>
+                <li><strong>Keystone</strong> checks your <em>key</em> (ticket/password) at the gate.</li>
+                <li><strong>Glance</strong> lets you <em>glance</em> at the picture menu of ready-made OS templates (Ubuntu, RHEL, Fedora).</li>
+                <li><strong>Nova</strong> gives you a shiny <em>new</em> (nova = new star!) VM to jump on.</li>
+              </ol>
+            </div>
+          </details>
+          <details>
+            <summary>💾 Cinder vs Swift — why two storage boxes?</summary>
+            <div class="details-body">
+              <p><strong>Cinder</strong> is like a <strong>USB hard drive</strong> you plug directly into one VM (fast block storage for databases and disks).</p>
+              <p><strong>Swift</strong> is like a <strong>giant photo locker</strong> where you drop files by name over HTTP (object storage for backups, logs, and cat photos).</p>
+            </div>
+          </details>
+          <details>
+            <summary>🛣️ What does Neutron actually do besides "networking"?</summary>
+            <div class="details-body">
+              <p>Neutron draws the <strong>private streets</strong> (subnets), builds <strong>bridges</strong> to the outside world (routers + Floating IPs), and puts <strong>security guards</strong> at every door (Security Groups — firewall rules like "allow port 22 SSH only").</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </section>
+
+    <!-- Docker & Kubernetes -->
+    <section id="containers-k8s" class="section" tabindex="-1">
+      <div class="section-head">
+        <span class="section-badge badge-blue">Chapter 2.5 · The Lunchbox &amp; The Captain</span>
+        <h2>Docker &amp; Kubernetes Made Easy</h2>
+        <p>Before OpenShift makes total sense, meet its two best friends: <strong>Docker</strong> (the lunchbox that packs your app) and <strong>Kubernetes</strong> (the ship captain who manages hundreds of lunchboxes at once).</p>
+      </div>
+
+      <div class="story-grid" style="margin-block-end: 1.5rem;">
+        <article class="story-card card-blue">
+          <div class="story-num">🐳</div>
+          <h3>Docker = The Magic Lunchbox</h3>
+          <p>Ever heard "it works on my laptop!"? Docker puts your app, its code, and every ingredient inside one sealed <strong>container</strong> so it runs identically anywhere—your laptop, OpenStack, or the cloud.</p>
+          <p class="story-rule"><strong>Remember:</strong> <em>Dockerfile</em> = Recipe → <em>Image</em> = Frozen Meal → <em>Container</em> = Hot Meal on your plate!</p>
+        </article>
+
+        <article class="story-card card-purple">
+          <div class="story-num">☸️</div>
+          <h3>Kubernetes (K8s) = The Ship Captain</h3>
+          <p>One Docker container is easy. Running <strong>500 containers</strong> without crashing is hard! Kubernetes (called <strong>K8s</strong> because there are 8 letters between K and s) watches every container, restarts broken ones, and adds copies when crowds arrive.</p>
+          <p class="story-rule"><strong>Remember:</strong> Docker packs <em>1 box</em>. Kubernetes runs the <em>whole fleet</em>!</p>
+        </article>
+
+        <article class="story-card card-red">
+          <div class="story-num">👑</div>
+          <h3>How it connects to OpenShift</h3>
+          <p><strong>OpenShift IS Kubernetes</strong> underneath—just wearing a safety helmet (SCCs), carrying a neon street-sign kit (Routes), and packing extra robot helpers (Operators &amp; OpenShift AI).</p>
+          <p class="story-rule"><strong>Remember:</strong> Learn <code>kubectl</code> once, and <code>oc</code> feels instantly familiar!</p>
+        </article>
+      </div>
+
+      <div class="character-grid" id="k8s-grid">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="compare-wrap">
+        <table class="compare-table">
+          <caption>Easy translation: Docker vs Kubernetes (<code>kubectl</code>) vs OpenShift (<code>oc</code>)</caption>
+          <thead>
+            <tr>
+              <th scope="col">What you want to do</th>
+              <th scope="col">Docker 🐳</th>
+              <th scope="col">Kubernetes ☸️</th>
+              <th scope="col">OpenShift 🍕</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Build / start an app</th>
+              <td><code>docker run -p 8080:80 nginx</code></td>
+              <td><code>kubectl create deploy web --image=nginx</code></td>
+              <td><code>oc new-app nginx</code></td>
+            </tr>
+            <tr>
+              <th scope="row">See what is running</th>
+              <td><code>docker ps</code></td>
+              <td><code>kubectl get pods</code></td>
+              <td><code>oc get pods</code></td>
+            </tr>
+            <tr>
+              <th scope="row">Read app logs</th>
+              <td><code>docker logs &lt;id&gt;</code></td>
+              <td><code>kubectl logs &lt;pod&gt;</code></td>
+              <td><code>oc logs &lt;pod&gt;</code></td>
+            </tr>
+            <tr>
+              <th scope="row">Make 3 copies</th>
+              <td>(Manual / Compose)</td>
+              <td><code>kubectl scale deploy/web --replicas=3</code></td>
+              <td><code>oc scale deploy/web --replicas=3</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- OpenShift -->
+    <section id="openshift" class="section" tabindex="-1">
+      <div class="section-head">
+        <span class="section-badge badge-red">Chapter 3 · Inside the Smart Kitchen</span>
+        <h2>OpenShift Characters</h2>
+        <p>OpenShift is <strong>Kubernetes with training wheels, helmets, and a turbo engine</strong> already bolted on. Click any card to inspect its analogy and real <code>oc</code> command.</p>
+      </div>
+
+      <div class="character-grid" id="openshift-grid">
+        <!-- Populated by JS -->
+      </div>
+
+      <section class="accordion-group" aria-labelledby="oc-tricks-heading">
+        <h3 id="oc-tricks-heading" class="sub-heading">OpenShift Superpowers vs Plain Kubernetes</h3>
+        <div class="accordion">
+          <details>
+            <summary>🚪 Routes vs Ingress — why does OpenShift love Routes?</summary>
+            <div class="details-body">
+              <p>A <strong>Route</strong> is a neon street sign that automatically gives your Service a real web URL (and optional HTTPS padlock) with a single command: <code>oc expose service/pizza-app</code>.</p>
+            </div>
+          </details>
+          <details>
+            <summary>🛡️ What is an SCC (Security Context Constraint)?</summary>
+            <div class="details-body">
+              <p>It's the kitchen safety rulebook! Plain Kubernetes often lets containers run as "root" (like giving every chef the master key to the building). OpenShift's <strong>SCCs</strong> say: "No! You get your own safe apron and random ID number."</p>
+            </div>
+          </details>
+          <details>
+            <summary>🤖 What is an Operator?</summary>
+            <div class="details-body">
+              <p>An Operator is a <strong>tiny robot manager</strong> that knows how to install, back up, and upgrade a tricky app (like a database) for you while you sleep.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </section>
+
+    <!-- Interactive Simulator -->
+    <section id="simulator" class="section" tabindex="-1">
+      <div class="section-head">
+        <span class="section-badge badge-purple">Chapter 4 · Hands-On Play Lab</span>
+        <h2>Click to Build a Real App (Step by Step)</h2>
+        <p>Walk through launching a website from an empty table to a live URL. Click each step to light up the town and copy the real command.</p>
+      </div>
+
+      <div class="sim-layout">
+        <div class="sim-steps" id="sim-steps" role="list" aria-label="Build steps">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="sim-stage">
+          <div class="sim-canvas" aria-live="polite">
+            <div class="sim-layer" id="sim-visual-layer">
+              <div class="sim-token" data-step="0"><span>🔑</span> Keystone Gate</div>
+              <div class="sim-token" data-step="1"><span>🛣️</span> Neutron Road</div>
+              <div class="sim-token" data-step="2"><span>🌟</span> Nova House</div>
+              <div class="sim-token" data-step="3"><span>📁</span> OC Project</div>
+              <div class="sim-token" data-step="4"><span>🫛</span> App Pods ×3</div>
+              <div class="sim-token" data-step="5"><span>🚪</span> Public Route</div>
+            </div>
+          </div>
+
+          <div class="sim-detail" id="sim-detail">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="sim-controls">
+            <button type="button" class="btn btn-secondary" id="sim-prev">← Previous</button>
+            <span class="sim-counter" id="sim-counter">Step 1 of 6</span>
+            <button type="button" class="btn btn-primary" id="sim-next">Next Step →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bash Robot Builder -->
+    <section id="bash-robot" class="section" tabindex="-1">
+      <div class="section-head">
+        <span class="section-badge badge-green">Chapter 5 · Automation Superpower</span>
+        <h2>Your Bash Robot Workshop</h2>
+        <p>Pick a chore below. Your robot writes a real, safe Bash script you can copy and run—plus a <strong>Kid Translator</strong> toggle that explains every tricky symbol.</p>
+      </div>
+
+      <div class="tabs">
+        <div class="tablist" focusgroup="tablist nomemory" role="tablist" aria-label="Bash automation recipes">
+          <button type="button" role="tab" id="tab-vm" aria-selected="true" focusgroupstart data-recipe="vm">1. Launch OpenStack VM</button>
+          <button type="button" role="tab" id="tab-pods" aria-selected="false" data-recipe="pods">2. Check OpenShift Pods</button>
+          <button type="button" role="tab" id="tab-scale" aria-selected="false" data-recipe="scale">3. Scale &amp; Rollout App</button>
+          <button type="button" role="tab" id="tab-combo" aria-selected="false" data-recipe="combo">4. Health Check Both</button>
+        </div>
+
+        <div class="recipe-panel">
+          <div class="recipe-toolbar">
+            <div class="recipe-meta">
+              <h3 id="recipe-title">Launch an OpenStack VM Safely</h3>
+              <p id="recipe-desc">Checks if you are logged in, picks a network &amp; image, creates a VM, and waits until it is ACTIVE.</p>
+            </div>
+            <label class="toggle-chip">
+              <input type="checkbox" id="kid-translator-toggle" checked>
+              <span>Show Kid Translator</span>
+            </label>
+          </div>
+
+          <div class="recipe-inputs" id="recipe-inputs">
+            <!-- Dynamic inputs -->
+          </div>
+
+          <div class="code-shell copyable">
+            <div class="code-header">
+              <span class="code-filename" id="recipe-filename">create-vm.sh</span>
+              <span class="copy">
+                <button type="button" class="copy-button" command="--copy" commandfor="recipe-code" aria-label="Copy Bash script">
+                  <span class="copy-icon" aria-hidden="true">📋</span>
+                  <span class="copy-label">Copy</span>
+                </button>
+                <span class="tip" role="status"></span>
+              </span>
+            </div>
+            <pre tabindex="0"><code id="recipe-code"></code></pre>
+          </div>
+
+          <div class="translator-box" id="translator-box">
+            <h4>🧒 Kid Translator — What do these funny symbols mean?</h4>
+            <dl id="translator-list"></dl>
+          </div>
+        </div>
+      </div>
+
+      <div class="safety-strip">
+        <span aria-hidden="true">🪖</span>
+        <div>
+          <strong>Robot Safety Helmet (Always start scripts with this!)</strong>
+          <p><code>set -euo pipefail</code> tells your Bash robot: <em>"Stop right away if anything fails, if a variable is missing, or if a piped command breaks."</em> That keeps one tiny typo from making a giant mess.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Virtual Bash Playground -->
+    <section id="playground" class="section" tabindex="-1">
+      <div class="section-head">
+        <span class="section-badge badge-green">Chapter 5.5 · Live Sandbox</span>
+        <h2>Virtual Bash &amp; Cloud Playground</h2>
+        <p>No server needed! Type real <code>bash</code>, <code>openstack</code>, and <code>oc</code> commands—or run a multi-line script—and watch your pretend toy cloud update live.</p>
+      </div>
+
+      <div class="pg-missions" aria-label="Practice missions">
+        <div class="pg-mission" id="mission-vm">⬜ Mission 1: Create an OpenStack VM</div>
+        <div class="pg-mission" id="mission-scale">⬜ Mission 2: Scale an OpenShift app to 3+</div>
+        <div class="pg-mission" id="mission-route">⬜ Mission 3: Expose a public Route</div>
+      </div>
+
+      <div class="pg-presets" role="group" aria-label="Starter script presets">
+        <button type="button" class="chip-btn" data-preset="vm">Preset: Build VM Loop</button>
+        <button type="button" class="chip-btn" data-preset="oc">Preset: Pizza App + Route</button>
+        <button type="button" class="chip-btn" data-preset="ai">Preset: AI GPU Check</button>
+        <button type="button" class="chip-btn" id="pg-reset-cloud">Reset Toy Cloud</button>
+      </div>
+
+      <div class="pg-grid">
+        <div class="pg-editor-card">
+          <div class="code-header">
+            <span class="code-filename">sandbox.sh</span>
+            <div class="pg-editor-actions">
+              <button type="button" class="pg-run-btn" id="pg-run-script">▶ Run Script</button>
+            </div>
+          </div>
+          <textarea id="pg-script-input" spellcheck="false" aria-label="Bash script editor" rows="11">#!/usr/bin/env bash
+# Try editing names or adding your own lines!
+openstack network create demo-net
+openstack server create --image ubuntu-24.04 --network demo-net web-1
+openstack server list
+
+oc new-project toybox
+oc new-app pizza-api
+oc scale deploy/pizza-api --replicas=3
+oc expose svc/pizza-api
+oc get pods</textarea>
+          <div class="pg-cmd-bar">
+            <label for="pg-single-cmd" class="visually-hidden">Single command</label>
+            <span class="pg-prompt" aria-hidden="true">$</span>
+            <input id="pg-single-cmd" type="text" placeholder="Type a command (try: help, openstack server list, oc get pods)" autocomplete="off">
+            <button type="button" class="btn btn-secondary pg-exec-btn" id="pg-exec-btn">Run</button>
+          </div>
+        </div>
+
+        <div class="pg-right-col">
+          <div class="pg-terminal" role="log" aria-live="polite" aria-label="Simulated terminal output" id="pg-output"></div>
+          <div class="pg-state-card">
+            <h3>Live Toy Cloud State</h3>
+            <div class="pg-state-grid" id="pg-state"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toolbelt: Ansible, Terraform & Ceph Storage -->
+    <section id="toolbelt" class="section" tabindex="-1">
+      <div class="section-head">
+        <span class="section-badge badge-yellow">Chapter 5.8 · Pro Cloud Toolbelt</span>
+        <h2>Ansible, Terraform &amp; Ceph Storage</h2>
+        <p>Once you love Bash, OpenStack, and OpenShift, these three sidekicks show up everywhere in real cloud teams. Here is how to picture them in 10 seconds each.</p>
+      </div>
+
+      <div class="story-grid">
+        <article class="story-card card-green">
+          <div class="story-num">🏗️</div>
+          <h3>Terraform = The LEGO Blueprint</h3>
+          <p><strong>Kid picture:</strong> Instead of building 10 houses by hand, you draw a blueprint saying <em>"I want 3 houses and 1 road."</em> Terraform checks what already exists and builds only the missing pieces.</p>
+          <p class="story-rule"><strong>Best for:</strong> Creating OpenStack VMs, networks, &amp; disks (<em>Infrastructure as Code</em>).</p>
+          <div class="code-shell" style="margin-top:0.8rem;">
+            <div class="code-header"><span class="code-filename">main.tf</span></div>
+            <pre tabindex="0"><code>resource "openstack_compute_instance_v2" "web" {
+  name      = "web-1"
+  image_name = "ubuntu-24.04"
+  flavor_name = "m1.small"
+}</code></pre>
+          </div>
+        </article>
+
+        <article class="story-card card-red">
+          <div class="story-num">🧹</div>
+          <h3>Ansible = The Interior Decorator</h3>
+          <p><strong>Kid picture:</strong> After Terraform builds the empty house, Ansible walks inside with a polite checklist: <em>"Install nginx, copy my config, turn on the lights!"</em> Run it twice and it won't break anything (idempotent).</p>
+          <p class="story-rule"><strong>Best for:</strong> Configuring servers &amp; automating OpenStack/OpenShift tasks via YAML playbooks.</p>
+          <div class="code-shell" style="margin-top:0.8rem;">
+            <div class="code-header"><span class="code-filename">setup.yml</span></div>
+            <pre tabindex="0"><code>- name: Decorate web servers
+  hosts: web
+  tasks:
+    - name: Install nginx
+      ansible.builtin.package:
+        name: nginx
+        state: present</code></pre>
+          </div>
+        </article>
+
+        <article class="story-card card-purple">
+          <div class="story-num">🐙</div>
+          <h3>Ceph Storage = The Giant Smart Backpack</h3>
+          <p><strong>Kid picture:</strong> Imagine an octopus (Ceph's mascot!) keeping 3 safe copies of every toy across different shelves. If one shelf falls over, zero toys are lost!</p>
+          <p class="story-rule"><strong>3-in-1 superpower:</strong> <strong>RBD</strong> (Block disks for Cinder/OpenShift PVCs), <strong>CephFS</strong> (Shared folders), &amp; <strong>RGW</strong> (S3 object buckets for backups &amp; AI models!).</p>
+          <div class="code-shell" style="margin-top:0.8rem;">
+            <div class="code-header"><span class="code-filename">terminal</span></div>
+            <pre tabindex="0"><code>ceph status
+ceph osd pool ls
+ceph df   # how full is the backpack?</code></pre>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- AI Deep Dive -->
+    <section id="ai-deep-dive" class="section" tabindex="-1">
+      <div class="section-head">
+        <span class="section-badge badge-purple">Chapter 6 · Deep-Dive Guide</span>
+        <h2>How AI Changed OpenStack &amp; OpenShift</h2>
+        <p>When giant AI brains (LLMs) moved into town, our LEGO city and smart pizza kitchen had to level up! Here is the deep technical truth—explained so a kid can still picture every piece.</p>
+      </div>
+
+      <div class="ai-banner">
+        <div class="ai-banner-item">
+          <strong>Before AI (2015–2022)</strong>
+          <p>Normal CPU computers, simple web apps, scaling up when lots of users visited a website.</p>
+        </div>
+        <div class="ai-banner-arrow" aria-hidden="true">➜</div>
+        <div class="ai-banner-item ai-banner-after">
+          <strong>After AI (2023–2026+)</strong>
+          <p>Super-hot GPU racecars, bare-metal speed, slicing one giant GPU safely, and AI copilots helping run the cluster itself!</p>
+        </div>
+      </div>
+
+      <div class="tabs ai-tabs">
+        <div class="tablist" focusgroup="tablist nomemory" role="tablist" aria-label="How AI reshaped OpenStack and OpenShift">
+          <button type="button" role="tab" id="ai-tab-os" aria-selected="true" focusgroupstart data-ai-panel="ai-panel-os">🏙️ OpenStack + AI</button>
+          <button type="button" role="tab" id="ai-tab-oc" aria-selected="false" data-ai-panel="ai-panel-oc">🍕 OpenShift + AI</button>
+          <button type="button" role="tab" id="ai-tab-flow" aria-selected="false" data-ai-panel="ai-panel-flow">🔁 End-to-End AI Flow</button>
+        </div>
+
+        <div role="tabpanel" id="ai-panel-os" aria-labelledby="ai-tab-os" tabindex="0" class="ai-panel-wrap">
+          <div class="ai-deep-grid">
+            <article class="ai-card card-blue">
+              <div class="ai-card-top">
+                <span class="ai-emoji" aria-hidden="true">🏎️</span>
+                <h3>Ironic: Bare-Metal GPU Clouds</h3>
+              </div>
+              <p class="ai-kid"><strong>Kid picture:</strong> Instead of putting a racecar inside a slow cardboard box (a VM hypervisor), Ironic puts the AI driver straight into the real metal car.</p>
+              <p class="ai-tech"><strong>Deep detail:</strong> Skyrocketing public-cloud GPU costs pushed companies to build private "neoclouds." OpenStack <strong>Ironic</strong> became the backbone—using features like <em>virtual media booting</em> (skipping clunky DHCP/iPXE setups) to provision entire racks of bare-metal GPU servers (like NVIDIA Blackwell / AMD accelerators) in minutes, often paired directly with Kubernetes via Cluster API and Magnum.</p>
+            </article>
+
+            <article class="ai-card card-purple">
+              <div class="ai-card-top">
+                <span class="ai-emoji" aria-hidden="true">🍕</span>
+                <h3>Cyborg: Slicing GPUs Safely</h3>
+              </div>
+              <p class="ai-kid"><strong>Kid picture:</strong> One giant GPU costs as much as a house! Cyborg is the pizza cutter that slices it into safe, locked pieces so many teams can share.</p>
+              <p class="ai-tech"><strong>Deep detail:</strong> OpenStack <strong>Cyborg</strong> manages accelerators (GPUs, FPGAs, ASICs). It maps complex topologies (NVLink, PCIe switches) and hardware slicing (<strong>MIG</strong> / Multi-Instance GPU, <strong>SR-IOV</strong>) straight into OpenStack Placement. In 2025–2026, Cyborg was heavily hardened so Accelerator Requests (ARQs) are strictly scoped to project IDs—blocking cross-tenant GPU hijacking.</p>
+            </article>
+
+            <article class="ai-card card-green">
+              <div class="ai-card-top">
+                <span class="ai-emoji" aria-hidden="true">🔒</span>
+                <h3>Sovereign Clouds &amp; Efficiency</h3>
+              </div>
+              <p class="ai-kid"><strong>Kid picture:</strong> Keeping your secret diary in your own bedroom instead of mailing it to a stranger's castle—and turning off lamps to save power.</p>
+              <p class="ai-tech"><strong>Deep detail:</strong> As AI shifted from giant centralized training toward distributed <em>inference</em>, OpenStack releases like <strong>2026.2 (Hibiscus)</strong> emphasized resource tracking, power/thermal telemetry for dense GPU racks, and strict data sovereignty—combining Ironic + Neutron (OVN) so private AI labs keep sensitive training data completely on-premise.</p>
+            </article>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="ai-panel-oc" aria-labelledby="ai-tab-oc" hidden="until-found" class="ai-panel-wrap">
+          <div class="ai-deep-grid">
+            <article class="ai-card card-red">
+              <div class="ai-card-top">
+                <span class="ai-emoji" aria-hidden="true">⚡</span>
+                <h3>vLLM + PagedAttention</h3>
+              </div>
+              <p class="ai-kid"><strong>Kid picture:</strong> Instead of tearing out a whole notebook for every tiny word, vLLM uses smart sticky notes so the GPU brain wastes zero desk space.</p>
+              <p class="ai-tech"><strong>Deep detail:</strong> Inside <strong>Red Hat OpenShift AI (RHOAI)</strong>, <strong>vLLM</strong> runs as a high-throughput serving engine exposing OpenAI-compatible APIs. Using <em>PagedAttention</em> and tensor/pipeline parallelism, it packs way more concurrent prompts onto expensive GPU VRAM without running out of memory.</p>
+            </article>
+
+            <article class="ai-card card-blue">
+              <div class="ai-card-top">
+                <span class="ai-emoji" aria-hidden="true">🚦</span>
+                <h3>KServe, RawDeployment &amp; KEDA</h3>
+              </div>
+              <p class="ai-kid"><strong>Kid picture:</strong> A smart traffic cop who tests a new robot chef on 10% of orders first—and calls extra chefs when the wait line grows, not when the sink is busy.</p>
+              <p class="ai-tech"><strong>Deep detail:</strong> <strong>KServe</strong> orchestrates models via <code>InferenceService</code>. Modern OpenShift AI prefers <strong>RawDeployment</strong> mode (fewer heavy service-mesh dependencies) with native OpenShift Route <em>canary rollouts</em> (<code>trafficPercent</code>). Instead of useless CPU/RAM scaling, <strong>KEDA</strong> autoscales GPUs using real AI metrics like <em>Inter-Token Latency (ITL)</em> and pending queue length.</p>
+            </article>
+
+            <article class="ai-card card-yellow">
+              <div class="ai-card-top">
+                <span class="ai-emoji" aria-hidden="true">💬</span>
+                <h3>OpenShift Lightspeed (OLS)</h3>
+              </div>
+              <p class="ai-kid"><strong>Kid picture:</strong> A friendly robot buddy sitting right inside the control room! You ask, "Why is my pod crying?" and it reads the clues for you.</p>
+              <p class="ai-tech"><strong>Deep detail:</strong> <strong>OpenShift Lightspeed</strong> is a built-in generative AI assistant in the web console. It can even use self-hosted LLMs (like Granite or CodeLlama) running on OpenShift AI via <code>OLSConfig</code>, turning cluster logs and docs into instant, context-aware troubleshooting answers.</p>
+            </article>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="ai-panel-flow" aria-labelledby="ai-tab-flow" hidden="until-found" class="ai-panel-wrap">
+          <div class="ai-flow-card">
+            <h3>How a Single Question Travels Through the Modern AI Stack</h3>
+            <div class="ai-flow-steps" role="list">
+              <div class="ai-flow-node" role="listitem">
+                <span class="flow-num">1</span>
+                <strong>You Ask OpenShift Lightspeed</strong>
+                <p>You type a question inside the OpenShift web console.</p>
+              </div>
+              <div class="ai-flow-node" role="listitem">
+                <span class="flow-num">2</span>
+                <strong>OpenShift Route &amp; KServe</strong>
+                <p>Sends an OpenAI-compatible API request to the right <code>InferenceService</code> version (even canary splits!).</p>
+              </div>
+              <div class="ai-flow-node" role="listitem">
+                <span class="flow-num">3</span>
+                <strong>vLLM Serving Pod</strong>
+                <p>Schedules memory with <em>PagedAttention</em> and streams tokens straight back.</p>
+              </div>
+              <div class="ai-flow-node" role="listitem">
+                <span class="flow-num">4</span>
+                <strong>OpenStack Ironic / Cyborg</strong>
+                <p>Underneath, bare-metal GPU nodes (Ironic) or safely sliced MIG GPUs (Cyborg) do the real math.</p>
+              </div>
+            </div>
+            <p class="ai-flow-tip"><strong>Bonus Bash role:</strong> Bash scripts glue the entire AI lifecycle together—automating GPU driver checks, downloading model weights into S3/Modelcar storage, running health checks against vLLM endpoints, and watching queue depth before scaling!</p>
+          </div>
+        </div>
+      </div>
+
+      <section class="accordion-group" aria-labelledby="ai-faq-heading">
+        <h3 id="ai-faq-heading" class="sub-heading">AI Hardware &amp; MLOps Decoder (No PhD Needed)</h3>
+        <div class="accordion">
+          <details>
+            <summary>🧠 Training vs Inference — what's the difference?</summary>
+            <div class="details-body">
+              <p><strong>Training</strong> is like going to school for 12 years to study millions of books (takes tons of bare-metal GPUs via OpenStack Ironic).</p>
+              <p><strong>Inference</strong> is answering exam questions after you graduate (fast, cost-sensitive, scaled smartly with OpenShift AI + vLLM + KEDA).</p>
+            </div>
+          </details>
+          <details>
+            <summary>📦 What is a "Modelcar" or S3 Model Storage?</summary>
+            <div class="details-body">
+              <p>AI models are gigantic files (often tens of gigabytes). Instead of squeezing them into every pod slowly, OpenShift AI pulls them from <strong>S3-compatible object storage</strong> (like OpenStack Swift or Ceph!) or packages them as OCI container images called <strong>Modelcars</strong> so pods start faster and share cached weights.</p>
+            </div>
+          </details>
+          <details>
+            <summary>📏 Why don't we autoscale AI pods on CPU usage?</summary>
+            <div class="details-body">
+              <p>Because the CPU barely breaks a sweat while the <strong>GPU</strong> is doing all the heavy math! Watching CPU for an LLM pod is like checking if the toaster is hot to guess how busy the pizza oven is. That's why modern OpenShift AI uses <strong>KEDA</strong> to watch queue length and token speed (ITL) instead.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </section>
+
+    <!-- Memory Flashcards -->
+    <section id="flashcards" class="section" tabindex="-1">
+      <div class="section-head">
+        <span class="section-badge badge-yellow">Chapter 7 · Stick It in Your Brain</span>
+        <h2>Flip-and-Remember Cards</h2>
+        <p>Tap a card to flip it! Mark the ones you know to fill your sticker star bar at the top.</p>
+      </div>
+
+      <div class="flashcard-filters" role="group" aria-label="Filter flashcards">
+        <button type="button" class="chip-btn is-active" data-filter="all">All</button>
+        <button type="button" class="chip-btn" data-filter="openstack">OpenStack</button>
+        <button type="button" class="chip-btn" data-filter="docker">Docker</button>
+        <button type="button" class="chip-btn" data-filter="k8s">Kubernetes</button>
+        <button type="button" class="chip-btn" data-filter="openshift">OpenShift</button>
+        <button type="button" class="chip-btn" data-filter="bash">Bash</button>
+        <button type="button" class="chip-btn" data-filter="ai">AI</button>
+      </div>
+
+      <div class="flashcard-grid" id="flashcard-grid">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Quiz -->
+    <section id="quiz" class="section" tabindex="-1">
+      <div class="section-head">
+        <span class="section-badge badge-purple">Chapter 8 · Boss Challenge</span>
+        <h2>6-Question Toybox Quiz</h2>
+        <p>Test your memory! No grades, no stress—just instant explanations and high-fives.</p>
+      </div>
+
+      <div class="quiz-card" id="quiz-card">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Share guide -->
+    <section id="share" class="section" tabindex="-1">
+      <div class="share-box">
+        <div>
+          <h2>Want others to learn from this website too?</h2>
+          <p>This whole site is just 3 clean files (<code>index.html</code>, <code>styles.css</code>, <code>app.js</code>)—no servers, no databases, no tracking. Drop the folder onto any free static host and send the link to friends or teammates!</p>
+        </div>
+        <details class="share-details">
+          <summary>🚀 How to put it online for free in 2 minutes</summary>
+          <div class="details-body">
+            <ol>
+              <li><strong>GitHub Pages:</strong> Create a GitHub repo, upload <code>index.html</code>, <code>styles.css</code>, and <code>app.js</code>, then go to <em>Settings → Pages → Deploy from branch (main)</em>.</li>
+              <li><strong>Netlify Drop:</strong> Visit <code>app.netlify.com/drop</code> and drag this entire folder into your browser. Instant public link!</li>
+              <li><strong>Local Preview:</strong> Double-click <code>index.html</code> or run <code>python3 -m http.server 8000</code> inside this folder.</li>
+            </ol>
+          </div>
+        </details>
+        <div class="share-actions">
+          <button type="button" class="btn btn-secondary" id="reset-progress">Reset My Progress</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Made for curious minds learning <strong>OpenStack</strong>, <strong>OpenShift</strong>, and <strong>Bash</strong>.</p>
+      <p>Tip: Press <kbd>Tab</kbd> to explore with your keyboard, or tap any card to flip &amp; copy.</p>
+    </div>
+  </footer>
+
+  <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
