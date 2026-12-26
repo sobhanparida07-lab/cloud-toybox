@@ -1144,6 +1144,48 @@ ceph df   # how full is the backpack?</code></pre>
           <h3>Ceph Documentation</h3>
           <p>RBD, CephFS, RGW (S3), CRUSH maps, placement groups, and recovery tuning.</p>
         </a>
+        <a class="char-card" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+          <div class="char-top"><span class="char-emoji" aria-hidden="true">🤖</span><span class="char-role">GNU Official</span></div>
+          <h3>GNU Bash Reference Manual</h3>
+          <p>The authoritative official manual for Bash syntax, expansions, arrays, and traps.</p>
+        </a>
+        <a class="char-card" href="https://docs.kernel.org/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+          <div class="char-top"><span class="char-emoji" aria-hidden="true">🐧</span><span class="char-role">Kernel Official</span></div>
+          <h3>Linux Kernel Documentation</h3>
+          <p>Official Linux kernel docs covering networking, cgroups, namespaces, and tuning.</p>
+        </a>
+        <a class="char-card" href="https://man7.org/linux/man-pages/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+          <div class="char-top"><span class="char-emoji" aria-hidden="true">📘</span><span class="char-role">Official Man Pages</span></div>
+          <h3>Linux man-pages Project</h3>
+          <p>Official online Linux system calls, CLI commands, and admin references.</p>
+        </a>
+        <a class="char-card" href="https://docs.redhat.com/en/documentation/red_hat_enterprise_linux" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+          <div class="char-top"><span class="char-emoji" aria-hidden="true">🎩</span><span class="char-role">Red Hat</span></div>
+          <h3>Red Hat Enterprise Linux Docs</h3>
+          <p>Official RHEL sysadmin, systemd, SELinux, networking, and performance tuning guides.</p>
+        </a>
+      </div>
+
+      <div class="compare-wrap" style="margin-block-start: 1.5rem;">
+        <table class="compare-table">
+          <caption>Linux &amp; Bash Scripting Pocket Cheat Sheet</caption>
+          <thead>
+            <tr>
+              <th scope="col">Pattern</th>
+              <th scope="col">Syntax</th>
+              <th scope="col">Why It Matters</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Strict mode</th><td><code>set -euo pipefail</code></td><td>Exit on error, unset variable, or failed pipe</td></tr>
+            <tr><th scope="row">Default arg</th><td><code>${1:-default}</code></td><td>Safe fallback if caller omits argument 1</td></tr>
+            <tr><th scope="row">Cleanup trap</th><td><code>trap 'rm -f "$TMP"' EXIT</code></td><td>Always clean temp files, even on failure</td></tr>
+            <tr><th scope="row">Loop safely</th><td><code>while IFS= read -r line; do ...; done &lt; file</code></td><td>Handles spaces properly without word-splitting bugs</td></tr>
+            <tr><th scope="row">Check command</th><td><code>command -v oc &gt;/dev/null || exit 1</code></td><td>Fail fast if required CLI tool is missing</td></tr>
+            <tr><th scope="row">JSON parsing</th><td><code>jq -r '.[] | select(.status=="ACTIVE") | .name'</code></td><td>Cleaner &amp; safer than brittle grep/awk on API JSON</td></tr>
+            <tr><th scope="row">Service &amp; logs</th><td><code>systemctl status &lt;svc&gt;</code> · <code>journalctl -u &lt;svc&gt; -n 50</code></td><td>First two Linux commands for any host outage</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
