@@ -1812,3 +1812,20 @@ details:not([open])::details-content { block-size: 0; }
   section { break-inside: avoid; page-break-inside: avoid; padding-block: 0.75rem !important; }
   .path-card, .cert-banner { box-shadow: none !important; border: 1.5px solid #222 !important; }
 }
+
+/* Spaced Repetition Card */
+.srs-card {
+  display: grid;
+  gap: 0.8rem;
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  border: 2.5px solid var(--border);
+  background: var(--surface);
+  box-shadow: 4px 4px 0 var(--shadow);
+  max-inline-size: 720px;
+}
+.srs-q {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  margin: 0;
+}

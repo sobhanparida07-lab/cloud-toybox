@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cloud-toybox-v1';
+const CACHE_NAME = 'cloud-toybox-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ const ASSETS = [
   './releases.js',
   './tracer.js',
   './pro-upgrade.js',
+  './srs.js',
   './data/releases.json',
   './manifest.json'
 ];
