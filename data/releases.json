@@ -1,0 +1,69 @@
+{
+  "updated_at": "2026-12-26 21:32 UTC",
+  "items": [
+    {
+      "name": "OpenStack (Series Hub)",
+      "icon": "\ud83c\udfd9\ufe0f",
+      "version": "Track Latest",
+      "published_at": "Ongoing",
+      "url": "https://releases.openstack.org/",
+      "docs": "https://docs.openstack.org/"
+    },
+    {
+      "name": "Kubernetes",
+      "icon": "\u2638\ufe0f",
+      "version": "v1.38.0",
+      "published_at": "2026-12-16",
+      "url": "https://github.com/kubernetes/kubernetes/releases/tag/v1.38.0",
+      "docs": "https://kubernetes.io/docs/home/"
+    },
+    {
+      "name": "OKD / OpenShift Upstream",
+      "icon": "\ud83c\udf55",
+      "version": "5.0.0-okd-scos.10",
+      "published_at": "2026-12-08",
+      "url": "https://github.com/okd-project/okd/releases/tag/5.0.0-okd-scos.10",
+      "docs": "https://docs.redhat.com/en/documentation/openshift_container_platform"
+    },
+    {
+      "name": "Docker Engine (Moby)",
+      "icon": "\ud83d\udc33",
+      "version": "docker-v29.10.2",
+      "published_at": "2026-12-10",
+      "url": "https://github.com/moby/moby/releases/tag/docker-v29.10.2",
+      "docs": "https://docs.docker.com/"
+    },
+    {
+      "name": "Ansible Core",
+      "icon": "\ud83e\uddf9",
+      "version": "v2.22.1",
+      "published_at": "2026-11-30",
+      "url": "https://github.com/ansible/ansible/releases/tag/v2.22.1",
+      "docs": "https://docs.ansible.com/"
+    },
+    {
+      "name": "Terraform",
+      "icon": "\ud83c\udfd7\ufe0f",
+      "version": "v1.17.3",
+      "published_at": "2026-12-02",
+      "url": "https://github.com/hashicorp/terraform/releases/tag/v1.17.3",
+      "docs": "https://developer.hashicorp.com/terraform/docs"
+    },
+    {
+      "name": "vLLM (AI Serving)",
+      "icon": "\u26a1",
+      "version": "v0.36.0",
+      "published_at": "2026-12-25",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+      "docs": "https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed"
+    },
+    {
+      "name": "Argo CD (GitOps)",
+      "icon": "\ud83d\udd01",
+      "version": "v3.6.7",
+      "published_at": "2026-12-15",
+      "url": "https://github.com/argoproj/argo-cd/releases/tag/v3.6.7",
+      "docs": "https://argo-cd.readthedocs.io/"
+    }
+  ]
+}
