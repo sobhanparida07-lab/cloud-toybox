@@ -38,6 +38,7 @@
         <a href="#playground">Practice Lab</a>
         <a href="#toolbelt">Toolbelt</a>
         <a href="#pro-mastery">Pro &amp; Interviews</a>
+        <a href="#encyclopedia">Encyclopedia</a>
         <a href="#ai-deep-dive">AI Revolution</a>
         <a href="#flashcards">Cards</a>
         <a href="#quiz">Quiz</a>
@@ -68,8 +69,9 @@
           that does the boring chores for you.
         </p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="#big-picture">Start the Story</a>
-          <a class="btn btn-secondary" href="#bash-robot">Build a Bash Robot</a>
+          <a class="btn btn-primary" href="#playground">Open Bash Playground</a>
+          <a class="btn btn-secondary" href="#encyclopedia">Read Full Encyclopedia</a>
+          <a class="btn btn-secondary" href="#pro-mastery">Pro &amp; Interview Track</a>
         </div>
         <ul class="hero-chips" aria-label="What you will learn">
           <li>🏙️ OpenStack = Build the City</li>
@@ -1086,6 +1088,33 @@ ceph df   # how full is the backpack?</code></pre>
       </div>
     </section>
 
+    <!-- Full Engineering Encyclopedia (Deep Subject-Matter Reference) -->
+    <section id="encyclopedia" class="section" tabindex="-1">
+      <div class="section-head">
+        <span class="section-badge badge-blue">Master Reference · Searchable Engineering Handbook</span>
+        <h2>Complete Cloud, Telco &amp; Automation Encyclopedia</h2>
+        <p>Every concept expanded to production depth—architecture flows, Linux internals, Day-2 runbooks, real failure modes, config patterns, and copy-ready commands across the entire stack.</p>
+      </div>
+
+      <div class="enc-toolbar">
+        <label for="enc-search" class="visually-hidden">Search encyclopedia topics</label>
+        <input type="search" id="enc-search" class="enc-search" placeholder="Search any topic (e.g. etcd, CRUSH, SR-IOV, Galera, cgroups, flock, OVN, KEDA)..." autocomplete="off">
+        <div class="enc-filters" id="enc-filters" role="group" aria-label="Filter encyclopedia by domain">
+          <button type="button" class="chip-btn is-active" data-enc-cat="all">All Topics</button>
+          <button type="button" class="chip-btn" data-enc-cat="openstack">OpenStack</button>
+          <button type="button" class="chip-btn" data-enc-cat="openshift">OpenShift &amp; K8s</button>
+          <button type="button" class="chip-btn" data-enc-cat="linux">Docker &amp; Linux</button>
+          <button type="button" class="chip-btn" data-enc-cat="telco">Telco 4G/5G</button>
+          <button type="button" class="chip-btn" data-enc-cat="automation">Bash/Ansible/TF</button>
+          <button type="button" class="chip-btn" data-enc-cat="devops">DevOps &amp; SRE</button>
+          <button type="button" class="chip-btn" data-enc-cat="ceph">Ceph Storage</button>
+        </div>
+      </div>
+
+      <p class="enc-count" id="enc-count" aria-live="polite"></p>
+      <div class="enc-grid" id="enc-grid"></div>
+    </section>
+
     <!-- Official Documentation Links -->
     <section id="docs" class="section" tabindex="-1">
       <div class="section-head">
@@ -1222,5 +1251,6 @@ ceph df   # how full is the backpack?</code></pre>
 
   <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
   <script src="app.js" defer></script>
+  <script src="encyclopedia.js" defer></script>
 </body>
 </html>

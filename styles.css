@@ -1380,3 +1380,75 @@ details:not([open])::details-content { block-size: 0; }
   font-weight: 700;
   cursor: pointer;
 }
+
+/* Searchable Master Encyclopedia */
+.enc-toolbar {
+  display: grid;
+  gap: 0.8rem;
+  margin-block-end: 0.9rem;
+}
+.enc-search {
+  inline-size: 100%;
+  padding: 0.72rem 1rem;
+  border-radius: 14px;
+  border: 2.5px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  box-shadow: 3px 3px 0 var(--shadow);
+}
+.enc-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.enc-count {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--ink-muted);
+  margin-block: 0 0.9rem;
+}
+.enc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 1.05rem;
+}
+.enc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.2rem;
+  border-radius: var(--radius);
+  border: 2.5px solid var(--border);
+  background: var(--surface);
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+.enc-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.enc-card h3 { font-size: 1.12rem; margin: 0; }
+.enc-card-body { font-size: 0.92rem; color: var(--ink-muted); margin: 0; }
+.enc-bullets {
+  margin: 0.15rem 0 0;
+  padding-inline-start: 1.15rem;
+  font-size: 0.88rem;
+  color: var(--ink);
+  display: grid;
+  gap: 0.28rem;
+}
+.enc-cmd {
+  margin-top: auto;
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  background: var(--code-bg);
+  color: var(--code-ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.48;
+  overflow-x: auto;
+  white-space: pre;
+}
