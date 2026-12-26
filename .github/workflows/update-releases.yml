@@ -33,6 +33,7 @@ jobs:
           node --check encyclopedia.js
           node --check labs.js
           node --check releases.js
+          node --check tracer.js
 
       - name: Refresh latest official release metadata
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'

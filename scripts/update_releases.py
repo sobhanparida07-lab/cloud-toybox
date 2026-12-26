@@ -26,15 +26,29 @@ if token:
 
 
 def fetch_latest(repo):
+    headers = dict(HEADERS)
     url = f"https://api.github.com/repos/{repo}/releases/latest"
-    req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=15) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-        return {
-            "version": data.get("tag_name") or data.get("name") or "latest",
-            "published_at": (data.get("published_at") or "")[:10],
-            "url": data.get("html_url") or f"https://github.com/{repo}/releases",
-        }
+    try:
+        req = urllib.request.Request(url, headers=headers)
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            return {
+                "version": data.get("tag_name") or data.get("name") or "latest",
+                "published_at": (data.get("published_at") or "")[:10],
+                "url": data.get("html_url") or f"https://github.com/{repo}/releases",
+            }
+    except Exception:
+        # Fallback for projects like Ceph that publish Git tags instead of GitHub latest release objects
+        tag_url = f"https://api.github.com/repos/{repo}/tags?per_page=1"
+        req = urllib.request.Request(tag_url, headers=headers)
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            tags = json.loads(resp.read().decode("utf-8"))
+            tag = tags[0]["name"] if tags else "latest"
+            return {
+                "version": tag,
+                "published_at": "Tag",
+                "url": f"https://github.com/{repo}/tags",
+            }
 
 
 def main():

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26 21:32 UTC",
+  "updated_at": "2026-12-26 21:34 UTC",
   "items": [
     {
       "name": "OpenStack (Series Hub)",
@@ -48,6 +48,14 @@
       "published_at": "2026-12-02",
       "url": "https://github.com/hashicorp/terraform/releases/tag/v1.17.3",
       "docs": "https://developer.hashicorp.com/terraform/docs"
+    },
+    {
+      "name": "Ceph Storage",
+      "icon": "\ud83d\udc19",
+      "version": "v22.0.0",
+      "published_at": "Tag",
+      "url": "https://github.com/ceph/ceph/tags",
+      "docs": "https://docs.ceph.com/en/latest/"
     },
     {
       "name": "vLLM (AI Serving)",

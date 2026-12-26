@@ -52,6 +52,10 @@
       </nav>
 
       <div class="header-actions">
+        <button type="button" class="cmdk-trigger" id="cmdk-trigger" aria-label="Open quick jump search" title="Quick jump (Ctrl+K or Cmd+K)">
+          <span>⌘K</span>
+          <span class="cmdk-label">Jump</span>
+        </button>
         <div class="progress-pill" aria-live="polite" title="Your sticker progress">
           <span aria-hidden="true">⭐</span>
           <span id="xp-count">0</span>/6
@@ -1095,6 +1099,16 @@ ceph df   # how full is the backpack?</code></pre>
       </div>
     </section>
 
+    <!-- Interactive Packet-Flow & Architecture Tracer -->
+    <section id="packet-tracer" class="section" tabindex="-1">
+      <div class="section-head">
+        <span class="section-badge badge-purple">Flagship Visualizer · Click Every Hop</span>
+        <h2>Interactive Packet-Flow Tracer</h2>
+        <p>Watch a live packet travel across Enterprise OpenStack, OpenShift, and 5G Telco Cloud. Click any hop—or hit <strong>Simulate Packet Drop</strong>—to see the exact Linux debug command and failure fix.</p>
+      </div>
+      <div id="packet-tracer-mount"></div>
+    </section>
+
     <!-- Breakthrough Learning Paths & Interactive Incident Labs -->
     <section id="breakthrough-labs" class="section" tabindex="-1">
       <div class="section-head">
@@ -1376,5 +1390,6 @@ ceph df   # how full is the backpack?</code></pre>
   <script src="encyclopedia.js" defer></script>
   <script src="labs.js" defer></script>
   <script src="releases.js" defer></script>
+  <script src="tracer.js" defer></script>
 </body>
 </html>
