@@ -27,13 +27,16 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Verify JavaScript syntax
+      - name: Verify JavaScript & Python syntax (DevSecOps check)
         run: |
           node --check app.js
           node --check encyclopedia.js
           node --check labs.js
           node --check releases.js
           node --check tracer.js
+          node --check pro-upgrade.js
+          python3 -m py_compile scripts/update_releases.py
+          python3 -m json.tool data/releases.json > /dev/null
 
       - name: Refresh latest official release metadata
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'

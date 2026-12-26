@@ -13,6 +13,8 @@
   <meta name="twitter:title" content="Cloud Toybox — Learn Cloud, Telco 5G &amp; DevOps">
   <meta name="twitter:description" content="From kid-friendly mental models to Senior OpenStack, OpenShift, Nokia/Ericsson Telco Cloud &amp; AI mastery.">
   <meta name="color-scheme" content="light dark">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2b6cf6">
   <script>
     try {
       const savedTheme = localStorage.getItem('color-scheme');
@@ -69,6 +71,14 @@
   </header>
 
   <main id="main-content" class="container">
+    <div class="persona-bar" id="persona-bar" role="group" aria-label="Choose your learning view">
+      <span class="persona-label">View Mode:</span>
+      <button type="button" class="chip-btn is-active" data-persona="all" aria-pressed="true">🌐 All Content</button>
+      <button type="button" class="chip-btn" data-persona="beginner" aria-pressed="false">🎒 Beginner</button>
+      <button type="button" class="chip-btn" data-persona="pro" aria-pressed="false">💼 Pro &amp; DevOps</button>
+      <button type="button" class="chip-btn" data-persona="telco" aria-pressed="false">📡 Telco 4G/5G</button>
+    </div>
+
     <!-- Hero -->
     <section id="top" class="hero" tabindex="-1">
       <div class="hero-copy">
@@ -1124,6 +1134,32 @@ ceph df   # how full is the backpack?</code></pre>
         <p style="margin: 0.25rem 0 0; color: var(--ink-muted); font-size: 0.95rem;">Pick an incident below and choose your next engineering action—wrong turns teach you why, right turns resolve the outage!</p>
       </div>
       <div id="incident-lab-mount"></div>
+
+      <div class="sub-head-row" style="margin-block: 2.25rem 0.9rem;">
+        <h3 class="sub-heading" style="margin: 0;">Broken-Config "Fix It" Debugger Lab</h3>
+        <p style="margin: 0.25rem 0 0; color: var(--ink-muted); font-size: 0.95rem;">Edit real broken Bash, OpenShift YAML, Ansible, and 5G kubelet configs directly in the browser and validate your fix!</p>
+      </div>
+      <div id="fixit-lab-mount"></div>
+
+      <div class="compare-wrap" style="margin-block-start: 2rem;" id="cert-prep">
+        <table class="compare-table">
+          <caption>Exam &amp; Certification Mapping (Free Study Alignment)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Certification</th>
+              <th scope="col">Core Exam Domains</th>
+              <th scope="col">Where to Practice on This Site</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">COA (OpenStack)</th><td>Keystone, Nova, Neutron, Cinder, Glance, Swift, Troubleshooting</td><td><a href="#openstack">OpenStack</a> · <a href="#pro-mastery">Internals</a> · <a href="#breakthrough-labs">Nova Lab</a></td></tr>
+            <tr><th scope="row">EX280 (OpenShift)</th><td>RBAC, SCCs, Routes, TLS, Operators, MCO, etcd backups, Pods</td><td><a href="#openshift">OpenShift</a> · <a href="#pro-mastery">Day-2 Ops</a> · <a href="#breakthrough-labs">503 Lab</a></td></tr>
+            <tr><th scope="row">CKA / CKAD (K8s)</th><td>Workloads, Networking, Storage PVCs, Probes, Troubleshooting</td><td><a href="#containers-k8s">Docker &amp; K8s</a> · <a href="#encyclopedia">Encyclopedia</a> · <a href="#packet-tracer">Tracer</a></td></tr>
+            <tr><th scope="row">RHCE / EX294 (Ansible)</th><td>Playbooks, Roles, Vault, Templates, Idempotency, Collections</td><td><a href="#toolbelt">Toolbelt</a> · <a href="#pro-mastery">Ansible Tab</a> · <a href="#breakthrough-labs">Fix-It Lab</a></td></tr>
+            <tr><th scope="row">Telco 4G/5G &amp; AI Tracks</th><td>SR-IOV, DPDK, Multus, NUMA, PTP, Ironic, Cyborg, vLLM, KServe</td><td><a href="#pro-mastery">Telco Cloud</a> · <a href="#packet-tracer">5G UPF Tracer</a> · <a href="#ai-deep-dive">AI Deep Dive</a></td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <!-- Full Engineering Encyclopedia (Deep Subject-Matter Reference) -->
@@ -1391,5 +1427,6 @@ ceph df   # how full is the backpack?</code></pre>
   <script src="labs.js" defer></script>
   <script src="releases.js" defer></script>
   <script src="tracer.js" defer></script>
+  <script src="pro-upgrade.js" defer></script>
 </body>
 </html>

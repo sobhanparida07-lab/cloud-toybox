@@ -1760,3 +1760,55 @@ details:not([open])::details-content { block-size: 0; }
   gap: 0.6rem;
 }
 .pt-controls { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; justify-content: space-between; }
+
+/* Reading Progress Bar */
+.scroll-progress {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  block-size: 4px;
+  inline-size: 0%;
+  background: linear-gradient(90deg, var(--blue), var(--purple), var(--green));
+  z-index: 200;
+  pointer-events: none;
+}
+
+/* Persona Mode Switch Bar */
+.persona-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block: 1rem 0;
+  padding: 0.55rem 0.85rem;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  box-shadow: 3px 3px 0 var(--shadow);
+}
+.persona-label { font-size: 0.82rem; font-weight: 800; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* Fix-It Debugger Editor */
+.fixit-editor {
+  inline-size: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: var(--code-bg);
+  color: var(--code-ink);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+/* Crisp Print Stylesheet for Free Progress Summary */
+@media print {
+  .site-header, .tts-dock, .ai-fab, .ai-drawer, .persona-bar, .scroll-progress,
+  .hero-cta, .pg-editor-card, .pg-presets, .cmdk-dialog, .waitlist-box, .site-footer {
+    display: none !important;
+  }
+  body { background: #ffffff !important; color: #000000 !important; }
+  section { break-inside: avoid; page-break-inside: avoid; padding-block: 0.75rem !important; }
+  .path-card, .cert-banner { box-shadow: none !important; border: 1.5px solid #222 !important; }
+}
