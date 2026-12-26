@@ -528,6 +528,26 @@ document.addEventListener('beforematch', (e) => {
   if (matchTab) selectAiTab(matchTab);
 });
 
+// Pro Deep-Dive, Ansible & Interview Tabs
+const proTabs = Array.from(document.querySelectorAll('.pro-tabs [role="tab"]'));
+function selectProTab(selected) {
+  proTabs.forEach((t) => {
+    const isSel = t === selected;
+    t.setAttribute('aria-selected', String(isSel));
+    t.toggleAttribute('focusgroupstart', isSel);
+    const panel = document.getElementById(t.dataset.proPanel);
+    if (panel) {
+      if (isSel) { panel.hidden = false; panel.tabIndex = 0; }
+      else { panel.hidden = 'until-found'; panel.removeAttribute('tabindex'); }
+    }
+  });
+}
+proTabs.forEach((t) => t.addEventListener('click', () => selectProTab(t)));
+document.addEventListener('beforematch', (e) => {
+  const matchTab = proTabs.find((t) => t.dataset.proPanel === e.target.id);
+  if (matchTab) selectProTab(matchTab);
+});
+
 // ---------------------------------------------------------------------------
 // 8. Flip-and-Remember Flashcards
 // ---------------------------------------------------------------------------

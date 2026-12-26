@@ -37,6 +37,7 @@
         <a href="#simulator">Play Lab</a>
         <a href="#playground">Practice Lab</a>
         <a href="#toolbelt">Toolbelt</a>
+        <a href="#pro-mastery">Pro &amp; Interviews</a>
         <a href="#ai-deep-dive">AI Revolution</a>
         <a href="#flashcards">Cards</a>
         <a href="#quiz">Quiz</a>
@@ -479,6 +480,14 @@
         <div class="pg-mission" id="mission-route">⬜ Mission 3: Expose a public Route</div>
       </div>
 
+      <div class="safety-strip" style="margin-block: 0 1rem; background: var(--blue-soft);">
+        <span aria-hidden="true">🧭</span>
+        <div>
+          <strong>How to use the Virtual Bash Playground (3 quick steps)</strong>
+          <p>1) Pick a preset below or edit lines directly in <code>sandbox.sh</code>, then press <strong>▶ Run Script</strong> to execute multi-line Bash (variables, <code>openstack</code>, <code>docker</code>, <code>kubectl</code>, <code>oc</code>, <code>ceph</code>, and single-line <code>for</code> loops). 2) Use the bottom <code>$</code> prompt for one-off commands like <code>help</code>, <code>openstack server list</code>, or <code>oc get pods</code>. 3) Watch the <strong>Live Toy Cloud State</strong> panel and Missions update in real time—no local install needed.</p>
+        </div>
+      </div>
+
       <div class="pg-presets" role="group" aria-label="Starter script presets">
         <button type="button" class="chip-btn" data-preset="vm">Preset: Build VM Loop</button>
         <button type="button" class="chip-btn" data-preset="oc">Preset: Pizza App + Route</button>
@@ -576,6 +585,201 @@ ceph osd pool ls
 ceph df   # how full is the backpack?</code></pre>
           </div>
         </article>
+      </div>
+    </section>
+
+    <!-- Pro Deep Dive, Production Ansible & Interview Prep -->
+    <section id="pro-mastery" class="section" tabindex="-1">
+      <div class="section-head">
+        <span class="section-badge badge-purple">Senior Engineer Track · Day-2 Ops &amp; Interviews</span>
+        <h2>Pro Deep Dive, Ansible Playbooks &amp; Interview Prep</h2>
+        <p>Built for experienced OpenStack engineers expanding into OpenShift, production Ansible automation, and senior/architect cloud interviews—with intuitive hooks up front and real production internals underneath.</p>
+      </div>
+
+      <div class="tabs pro-tabs">
+        <div class="tablist" focusgroup="tablist nomemory" role="tablist" aria-label="Senior engineer mastery tracks">
+          <button type="button" role="tab" id="pro-tab-os" aria-selected="true" focusgroupstart data-pro-panel="pro-panel-os">OpenStack Internals</button>
+          <button type="button" role="tab" id="pro-tab-oc" aria-selected="false" data-pro-panel="pro-panel-oc">OpenShift Day-2 Ops</button>
+          <button type="button" role="tab" id="pro-tab-ansible" aria-selected="false" data-pro-panel="pro-panel-ansible">Production Ansible</button>
+          <button type="button" role="tab" id="pro-tab-interview" aria-selected="false" data-pro-panel="pro-panel-interview">Interview Q&amp;A Bank</button>
+        </div>
+
+        <!-- OpenStack Internals -->
+        <div role="tabpanel" id="pro-panel-os" aria-labelledby="pro-tab-os" tabindex="0">
+          <div class="ai-deep-grid">
+            <article class="ai-card card-blue">
+              <div class="ai-card-top"><h3>Nova Boot Flow (End-to-End)</h3></div>
+              <p class="ai-tech"><strong>1.</strong> <code>nova-api</code> validates request &amp; checks Keystone token.<br>
+              <strong>2.</strong> <code>nova-conductor</code> + <strong>Placement API</strong> filter &amp; weigh hypervisors by vCPU/RAM/NUMA/PCI/GPU traits.<br>
+              <strong>3.</strong> <code>nova-scheduler</code> selects compute host; <code>nova-compute</code> pulls Glance image, wires Neutron OVN/OVS VIF port, attaches Cinder RBD/iSCSI volume, and spawns libvirt/QEMU domain.<br>
+              <strong>Debug fast:</strong> Inspect <code>req-&lt;id&gt;</code> across <code>nova-api</code>, <code>scheduler</code>, <code>conductor</code>, and <code>compute</code> logs.</p>
+            </article>
+            <article class="ai-card card-green">
+              <div class="ai-card-top"><h3>Neutron OVN vs Legacy ML2/OVS</h3></div>
+              <p class="ai-tech"><strong>OVN</strong> eliminates heavy centralized <code>l3-agent</code>/<code>dhcp-agent</code> bottlenecks using distributed Northbound/Southbound OVSDBs and distributed east-west routing directly in Open vSwitch kernel/DPDK datapaths.<br>
+              <strong>Day-2 tip:</strong> Use <code>ovn-nbctl show</code>, <code>ovn-sbctl show</code>, and <code>ovs-vsctl show</code> to trace dropped packets or stuck Floating IPs.</p>
+            </article>
+            <article class="ai-card card-yellow">
+              <div class="ai-card-top"><h3>Control Plane HA &amp; Messaging</h3></div>
+              <p class="ai-tech">Most OpenStack outages trace back to <strong>RabbitMQ</strong> queue buildup, <strong>MariaDB Galera</strong> split-brain, or expired <strong>Fernet</strong> token key rotation.<br>
+              <strong>Health checks:</strong> <code>rabbitmqctl list_queues</code>, <code>wsrep_cluster_size</code>, <code>openstack compute service list</code>, and Ceph <code>HEALTH_OK</code> before blaming Nova.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- OpenShift Day-2 Ops -->
+        <div role="tabpanel" id="pro-panel-oc" aria-labelledby="pro-tab-oc" hidden="until-found">
+          <div class="ai-deep-grid">
+            <article class="ai-card card-red">
+              <div class="ai-card-top"><h3>RHCOS, Ignition &amp; MCO</h3></div>
+              <p class="ai-tech">OpenShift nodes run immutable <strong>Red Hat Enterprise Linux CoreOS</strong>. Day-1 configs arrive via <strong>Ignition</strong>; Day-2 OS edits (sysctl, chrony, kubelet flags, kernel args) are applied declaratively via <strong>MachineConfig</strong> &amp; <strong>MachineConfigOperator (MCO)</strong>—which drains, updates, and reboots nodes one pool at a time.</p>
+            </article>
+            <article class="ai-card card-blue">
+              <div class="ai-card-top"><h3>etcd, ClusterOperators &amp; Upgrades</h3></div>
+              <p class="ai-tech"><strong>Golden Rule:</strong> Always check <code>oc get co</code> (ClusterOperators), <code>oc get mcp</code> (MachineConfigPools), and etcd leader/fsync latency before any upgrade.<br>
+              <strong>Backup:</strong> Run <code>cluster-backup.sh</code> on a control-plane node regularly and store encrypted snapshots off-cluster (e.g., S3 / Ceph RGW).</p>
+            </article>
+            <article class="ai-card card-purple">
+              <div class="ai-card-top"><h3>Networking, SCCs &amp; Troubleshooting</h3></div>
+              <p class="ai-tech">Default SDN is <strong>OVN-Kubernetes</strong>; north-south ingress flows through the <strong>HAProxy Router</strong> matched to <code>Route</code> objects.<br>
+              <strong>Triage kit:</strong> <code>oc describe pod</code>, <code>oc adm must-gather</code>, <code>oc debug node/&lt;node&gt;</code>, and <code>oc adm policy who-can</code> for RBAC/SCC denials.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Production Ansible -->
+        <div role="tabpanel" id="pro-panel-ansible" aria-labelledby="pro-tab-ansible" hidden="until-found">
+          <div class="code-shell copyable" style="margin-block-end: 1rem;">
+            <div class="code-header">
+              <span class="code-filename">os-provision-and-check.yml (OpenStack Collection)</span>
+              <span class="copy">
+                <button type="button" class="copy-button" command="--copy" commandfor="ansible-os-code" aria-label="Copy OpenStack Ansible playbook">
+                  <span class="copy-label">Copy</span>
+                </button>
+                <span class="tip" role="status"></span>
+              </span>
+            </div>
+            <pre tabindex="0"><code id="ansible-os-code">---
+- name: Idempotent OpenStack network + VM provisioning
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    cloud_name: prod
+    vm_name: app-node-01
+  tasks:
+    - name: Ensure private network exists
+      openstack.cloud.network:
+        cloud: "{{ cloud_name }}"
+        name: app-net
+        state: present
+
+    - name: Ensure VM is running with bootable volume or image
+      openstack.cloud.server:
+        cloud: "{{ cloud_name }}"
+        name: "{{ vm_name }}"
+        image: ubuntu-24.04
+        flavor: m1.medium
+        network: app-net
+        security_groups: [default, ssh-internal]
+        wait: true
+        timeout: 180
+        state: present
+      register: vm_result
+
+    - name: Report allocated fixed IP
+      ansible.builtin.debug:
+        msg: "VM {{ vm_name }} ready at {{ vm_result.server.addresses['app-net'][0].addr }}"</code></pre>
+          </div>
+
+          <div class="code-shell copyable">
+            <div class="code-header">
+              <span class="code-filename">ocp-scale-audit.yml (OpenShift / Kubernetes Collection)</span>
+              <span class="copy">
+                <button type="button" class="copy-button" command="--copy" commandfor="ansible-oc-code" aria-label="Copy OpenShift Ansible playbook">
+                  <span class="copy-label">Copy</span>
+                </button>
+                <span class="tip" role="status"></span>
+              </span>
+            </div>
+            <pre tabindex="0"><code id="ansible-oc-code">---
+- name: Verify OpenShift ClusterOperators and scale app safely
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    namespace: pizza-shop
+    deploy_name: pizza-api
+    target_replicas: 3
+  tasks:
+    - name: Check degraded ClusterOperators
+      kubernetes.core.k8s_info:
+        api_version: config.openshift.io/v1
+        kind: ClusterOperator
+      register: co_list
+
+    - name: Fail fast if any ClusterOperator is Degraded
+      ansible.builtin.assert:
+        that:
+          - co_list.resources | selectattr('status.conditions', 'defined') | map(attribute='status.conditions') | flatten | selectattr('type', 'equalto', 'Degraded') | selectattr('status', 'equalto', 'True') | list | length == 0
+        fail_msg: "Aborting change: one or more ClusterOperators are Degraded!"
+
+    - name: Scale Deployment idempotently
+      kubernetes.core.k8s:
+        state: present
+        definition:
+          apiVersion: apps/v1
+          kind: Deployment
+          metadata:
+            name: "{{ deploy_name }}"
+            namespace: "{{ namespace }}"
+          spec:
+            replicas: "{{ target_replicas }}"</code></pre>
+          </div>
+          <p style="margin-top: 0.75rem; color: var(--ink-muted); font-size: 0.92rem;"><strong>Why Ansible beats giant Bash scripts for Day-2 ops:</strong> Built-in idempotency, <code>--check --diff</code> dry runs, structured error handling (<code>block/rescue/always</code>), reusable roles, and encrypted secrets via <code>ansible-vault</code>. Keep Bash for quick glue &amp; CI wrappers; use Ansible for repeatable multi-host state!</p>
+        </div>
+
+        <!-- Interview Prep Bank -->
+        <div role="tabpanel" id="pro-panel-interview" aria-labelledby="pro-tab-interview" hidden="until-found">
+          <div class="accordion">
+            <details>
+              <summary>Q1 (OpenStack): A Nova VM is stuck in ERROR or BUILD—how do you triage systematically?</summary>
+              <div class="details-body">
+                <p><strong>30-sec answer:</strong> Run <code>openstack server show &lt;id&gt;</code> for the fault message and request ID, then grep that <code>req-*</code> across <code>nova-scheduler</code> (Placement/capacity failure), <code>nova-conductor</code> (DB/RPC), <code>nova-compute</code> (libvirt/Glance/Cinder timeout), and Neutron (VIF binding failure). Verify hypervisor state, RabbitMQ queues, disk space, and Ceph health before retrying.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Q2 (OpenStack + AI): When do you choose Ironic bare metal over Nova KVM VMs with GPU passthrough?</summary>
+              <div class="details-body">
+                <p><strong>30-sec answer:</strong> Choose <strong>Ironic</strong> for large-scale training or high-density inference where hypervisor overhead, IOMMU complexity, or NVLink topology limits matter. Use <strong>Nova + Cyborg</strong> when multi-tenant isolation, sliced GPUs (MIG/SR-IOV), live VM lifecycle tooling, and elastic project quotas outweigh raw bare-metal throughput.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Q3 (OpenShift vs K8s): How would you explain OpenShift's enterprise value to an interviewer?</summary>
+              <div class="details-body">
+                <p><strong>30-sec answer:</strong> OpenShift bundles upstream Kubernetes with an immutable OS (RHCOS + Ignition/MCO), opinionated security defaults (SCCs denying root containers), integrated ingress (HAProxy Routes), lifecycle-managed Operators (OLM), built-in registry/monitoring/logging, and enterprise AI tooling (RHOAI + vLLM + KServe + Lightspeed)—reducing Day-2 integration toil.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Q4 (OpenShift): A Route returns 503 Service Unavailable—what are the top 4 checks?</summary>
+              <div class="details-body">
+                <p><strong>30-sec answer:</strong> 1) Check if Pod is Running &amp; passing readiness probes (<code>oc get pods</code>). 2) Verify Service selector matches Pod labels and <code>oc get endpoints</code> is populated. 3) Verify Route targetPort matches Service port and TLS termination (<code>edge</code>/<code>passthrough</code>/<code>reencrypt</code>). 4) Check NetworkPolicies and HAProxy router logs.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Q5 (Ansible vs Bash vs Terraform): How do you decide which tool to use?</summary>
+              <div class="details-body">
+                <p><strong>30-sec answer:</strong> <strong>Terraform</strong> for declarative lifecycle &amp; drift management of cloud infrastructure (OpenStack networks/VMs/volumes). <strong>Ansible</strong> for idempotent configuration, patching, OpenShift/OpenStack Day-2 playbooks, and multi-host orchestration. <strong>Bash</strong> for lightweight CLI wrappers, health checks, log parsing, and CI/CD glue—always guarded with <code>set -euo pipefail</code>.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Q6 (Ceph Storage): What causes Ceph PGs to go degraded or inactive, and how does Ceph protect data?</summary>
+              <div class="details-body">
+                <p><strong>30-sec answer:</strong> Ceph uses CRUSH placement to distribute objects across failure domains (host/rack) with replication (typically size=3, min_size=2) or erasure coding. OSD drops, full disks (nearfull/backfillfull), or network flaps trigger PG peering/recovery. Check <code>ceph status</code>, <code>ceph health detail</code>, and <code>ceph osd df</code>—and never delete OSDs blindly while below <code>min_size</code>.</p>
+              </div>
+            </details>
+          </div>
+        </div>
       </div>
     </section>
 
